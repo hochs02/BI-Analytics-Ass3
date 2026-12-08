@@ -1,0 +1,17 @@
+# Dataset: fetched with `python get_data.py`, never committed
+data/
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local scratch work
+scratch/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
