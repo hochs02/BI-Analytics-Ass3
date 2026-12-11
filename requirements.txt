@@ -6,3 +6,5 @@ scikit-learn
 plotly
 rdflib
 starvers @ git+https://github.com/AllStarsAT/starvers.git
+scipy
+kaleido
