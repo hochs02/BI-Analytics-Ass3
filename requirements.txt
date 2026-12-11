@@ -1,6 +1,7 @@
 jupyterlab
 pandas
 numpy
+matplotlib
 scikit-learn
 plotly
 rdflib

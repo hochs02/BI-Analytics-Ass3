@@ -1,0 +1,291 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr090/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "OkCupid Job Sector Prediction"@en ;
+    beam:hasBusinessObjective res:increaseSegmentReach,
+        res:keepSegmentsAccurate ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "090" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:accuracy a beam:EvaluationMetric ;
+    rdfs:label "Accuracy"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 40.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of test users assigned to their true sector."@en .
+
+res:accuracyOf40OrMore a beam:SuccessCriteria ;
+    rdfs:label "Accuracy of 40% or More"@en ;
+    beam:evaluationMetric res:accuracy ;
+    rdfs:comment "Measured on the test set. The majority-class baseline reaches 22.1 %."@en .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Dating Profile Job Sector Segmentation"@en ;
+    beam:description "A dating platform sells advertising audience segments by professional sector, for example STEM users for B2B software vendors. Only users with a declared job can be segmented, but 13.7 % of users (8,198) left the job field blank. Their sector is predicted from the other profile attributes. A user is added to a segment only when the model is confident enough. The target is a six-class job sector derived from job. Users who answered \"rather not say\" or \"other\" are never scored. The platform, its advertisers and all thresholds are assumed and declared jobs are treated as correct labels."@en ;
+    beam:hasData res:cleanProfiles,
+        res:labelledFeatures,
+        res:labelledSet,
+        res:okCupidProfilesCSV,
+        res:rawProfiles,
+        res:scoringFeatures,
+        res:scoringSet,
+        res:testSet,
+        res:trainingSet,
+        res:validationSet ;
+    beam:hasProcess res:dataCleaning,
+        res:dataIngestion,
+        res:dataSplitting,
+        res:featureEngineering,
+        res:targetConstruction ;
+    beam:hasTechnicalObjective res:predictJobSector ;
+    beam:hasTechnicalRisk res:inferredSegmentsInJobAds,
+        res:inferringWithheldJobs,
+        res:profilingWithoutConsent,
+        res:sexBias,
+        res:specialCategoryProfiling ;
+    beam:profileMetric beam:distinctValues,
+        beam:maximum,
+        beam:mean,
+        beam:median,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:excludedUsersScored a beam:EvaluationMetric ;
+    rdfs:label "Excluded Users Scored"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 0.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of excluded users among all scored users."@en .
+
+res:inferredSegmentsInJobAds a beamr:Risk ;
+    rdfs:label "Inferred Segments in Job Ads"@en ;
+    beam:impact "high" ;
+    beam:likelihood "medium" ;
+    beam:successCriteria res:noJobAdsOnInferredSegments ;
+    rdfs:comment "Job advertising is a high-risk use under AI Act Annex III 4(a)."@en .
+
+res:inferringWithheldJobs a beamr:Risk ;
+    rdfs:label "Inferring Withheld Jobs"@en ;
+    beam:impact "high" ;
+    beam:likelihood "high" ;
+    beam:successCriteria res:noWithheldJobsScored ;
+    rdfs:comment "A sector is inferred for users who withheld or contradicted it by answering \"rather not say\" or \"other\"."@en .
+
+res:lowestSegmentAccuracy a beam:EvaluationMetric ;
+    rdfs:label "Lowest Segment Accuracy"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 95.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Lowest accuracy over the six segments. Declared users count as correct and assigned users count with the test-set precision of their sector."@en .
+
+res:macroF1 a beam:EvaluationMetric ;
+    rdfs:label "Macro F1"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 35.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Unweighted mean of the per-sector F1 scores."@en .
+
+res:macroF1Of35OrMore a beam:SuccessCriteria ;
+    rdfs:label "Macro-F1 of 35% or More"@en ;
+    beam:evaluationMetric res:macroF1 ;
+    rdfs:comment "Measured on the test set over the six sectors. The majority-class baseline reaches 6.0 %."@en .
+
+res:maxSectorRecallGap a beam:EvaluationMetric ;
+    rdfs:label "Max Sector Recall Gap"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Largest absolute difference between the recall of women and men in any sector, on the test set at the confidence threshold."@en .
+
+res:noJobAdsOnInferredSegments a beam:SuccessCriteria ;
+    rdfs:label "No Job Ads on Inferred Segments"@en ;
+    rdfs:comment "Inferred segments are excluded from job campaigns. Enforced at deployment and not measurable in the data."@en .
+
+res:noScoringWithoutConsent a beam:SuccessCriteria ;
+    rdfs:label "No Scoring Without Consent"@en ;
+    rdfs:comment "Only users who opted in to profiling are scored. Enforced at deployment and not measurable in the data."@en .
+
+res:noSpecialCategoryUse a beam:SuccessCriteria ;
+    rdfs:label "No Special-Category Use"@en ;
+    beam:evaluationMetric res:specialCategoryFeatures ;
+    rdfs:comment "Ethnicity, religion, orientation and the diet values kosher and halal are not used."@en .
+
+res:noWithheldJobsScored a beam:SuccessCriteria ;
+    rdfs:label "No Withheld Jobs Scored"@en ;
+    beam:evaluationMetric res:excludedUsersScored ;
+    rdfs:comment "Users with \"rather not say\" or \"other\" are excluded before scoring."@en .
+
+res:predictJobSector a beam:TechnicalObjective ;
+    rdfs:label "Predict Job Sector"@en ;
+    beam:contributesTo res:increaseSegmentReach,
+        res:keepSegmentsAccurate ;
+    beam:successCriteria res:accuracyOf40OrMore,
+        res:macroF1Of35OrMore ;
+    rdfs:comment "A classifier predicts one of six job sectors from non-sensitive profile attributes. Blank-job users are assigned only above a confidence threshold chosen on the validation set so that every segment meets the accuracy criterion."@en .
+
+res:profilingWithoutConsent a beamr:Risk ;
+    rdfs:label "Profiling Without Consent"@en ;
+    beam:impact "high" ;
+    beam:likelihood "medium" ;
+    beam:successCriteria res:noScoringWithoutConsent ;
+    rdfs:comment "Users are profiled for advertising without their consent."@en .
+
+res:reachOf10OrMore a beam:SuccessCriteria ;
+    rdfs:label "Reach of 10% or More"@en ;
+    beam:evaluationMetric res:segmentReachIncrease ;
+    rdfs:comment "Blank-job users assigned at the confidence threshold amount to at least 10 % of the 43,200 labelled users."@en .
+
+res:recallGapOf10OrLess a beam:SuccessCriteria ;
+    rdfs:label "Recall Gap of 10 or Less"@en ;
+    beam:evaluationMetric res:maxSectorRecallGap ;
+    rdfs:comment "In every sector the recall of women and men differs by at most 10 percentage points."@en .
+
+res:segmentAccuracyOf95OrMore a beam:SuccessCriteria ;
+    rdfs:label "Segment Accuracy of 95% or More"@en ;
+    beam:evaluationMetric res:lowestSegmentAccuracy ;
+    rdfs:comment "Every sector segment stays at least 95 % accurate after the assigned users are added."@en .
+
+res:segmentReachIncrease a beam:EvaluationMetric ;
+    rdfs:label "Segment Reach Increase"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Blank-job users assigned at the confidence threshold divided by the 43,200 labelled users."@en .
+
+res:sexBias a beamr:Risk ;
+    rdfs:label "Sex Bias"@en ;
+    beam:impact "medium" ;
+    beam:likelihood "high" ;
+    beam:successCriteria res:recallGapOf10OrLess ;
+    rdfs:comment "82.7 % of STEM users are men, so women could be assigned to the wrong sector more often."@en .
+
+res:specialCategoryFeatures a beam:EvaluationMetric ;
+    rdfs:label "Special-Category Features"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 0.0 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Number of special-category attributes in the feature set."@en .
+
+res:specialCategoryProfiling a beamr:Risk ;
+    rdfs:label "Special-Category Profiling"@en ;
+    beam:impact "high" ;
+    beam:likelihood "high" ;
+    beam:successCriteria res:noSpecialCategoryUse ;
+    rdfs:comment "Profiling for advertising with special-category data is forbidden by DSA Art. 26(3)."@en .
+
+res:increaseSegmentReach a beam:BusinessObjective ;
+    rdfs:label "Increase Segment Reach"@en ;
+    beam:successCriteria res:reachOf10OrMore ;
+    rdfs:comment "Increase the reach of the sector segments. Today 8,198 users cannot be sold in any sector segment because their job field is blank, which leaves advertising inventory unused."@en .
+
+res:keepSegmentsAccurate a beam:BusinessObjective ;
+    rdfs:label "Keep Segments Accurate"@en ;
+    beam:successCriteria res:segmentAccuracyOf95OrMore ;
+    rdfs:comment "Sector segments stay accurate enough that advertisers keep buying them."@en .
+
+res:okCupidProfilesCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "OkCupid Profiles CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "59,946 public OkCupid profiles of users within 25 miles of San Francisco, collected in June 2012 and published by Kim and Escobedo-Land (2015), with 21 profile attributes and 10 essays. No license is specified at the source, and use rests on the explicit permission granted by OkCupid."@en ;
+    sc:license <https://www.kaggle.com/datasets/andrewmvd/okcupid-profiles> ;
+    sc:name "okcupid_profiles"@en ;
+    sc:url <https://www.kaggle.com/datasets/andrewmvd/okcupid-profiles> .
+
+res:scoringFeatures a beam:Data ;
+    rdfs:label "Scoring Features"@en ;
+    beam:producedBy res:featureEngineering .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12450450" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "12450449" ;
+    bi:studentRole bi:StudentB .
+
+res:testSet a beam:Data ;
+    rdfs:label "Test Set"@en ;
+    beam:producedBy res:dataSplitting .
+
+res:trainingSet a beam:Data ;
+    rdfs:label "Training Set"@en ;
+    beam:producedBy res:dataSplitting .
+
+res:validationSet a beam:Data ;
+    rdfs:label "Validation Set"@en ;
+    beam:producedBy res:dataSplitting .
+
+res:cleanProfiles a beam:Data ;
+    rdfs:label "Clean Profiles"@en ;
+    beam:producedBy res:dataCleaning ;
+    beam:usedBy res:targetConstruction .
+
+res:dataCleaning a beam:Transform ;
+    rdfs:label "Data Cleaning"@en ;
+    beam:produce res:cleanProfiles ;
+    beam:use res:rawProfiles .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawProfiles ;
+    beam:use res:okCupidProfilesCSV .
+
+res:labelledFeatures a beam:Data ;
+    rdfs:label "Labelled Features"@en ;
+    beam:producedBy res:featureEngineering ;
+    beam:usedBy res:dataSplitting .
+
+res:labelledSet a beam:Data ;
+    rdfs:label "Labelled Set"@en ;
+    beam:producedBy res:targetConstruction ;
+    beam:usedBy res:featureEngineering .
+
+res:rawProfiles a beam:Data ;
+    rdfs:label "Raw Profiles"@en ;
+    beam:producedBy res:dataIngestion ;
+    beam:usedBy res:dataCleaning .
+
+res:scoringSet a beam:Data ;
+    rdfs:label "Scoring Set"@en ;
+    beam:producedBy res:targetConstruction ;
+    beam:usedBy res:featureEngineering .
+
+res:targetConstruction a beam:Transform ;
+    rdfs:label "Target Construction"@en ;
+    beam:produce res:labelledSet,
+        res:scoringSet ;
+    beam:use res:cleanProfiles .
+
+res:dataSplitting a beam:Transform ;
+    rdfs:label "Data Splitting"@en ;
+    beam:produce res:testSet,
+        res:trainingSet,
+        res:validationSet ;
+    beam:use res:labelledFeatures .
+
+res:featureEngineering a beam:Engineer ;
+    rdfs:label "Feature Engineering"@en ;
+    beam:produce res:labelledFeatures,
+        res:scoringFeatures ;
+    beam:use res:labelledSet,
+        res:scoringSet .
+

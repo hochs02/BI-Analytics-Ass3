@@ -26,4 +26,6 @@ python get_data.py
 
 ## License
 
-Tbd.
+- Code: MIT, see `LICENSE`.
+- Drawing, project model, provenance, figures and texts: CC BY 4.0, see `LICENSE-CC-BY-4.0.md`.
+- The dataset is not part of this repository and has no open license. `get_data.py` downloads it from Kaggle, and its use rests on the permission granted by OkCupid (Kim and Escobedo-Land, 2015).
