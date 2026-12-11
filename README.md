@@ -24,6 +24,10 @@ pip install -r requirements.txt
 python get_data.py
 ```
 
+## Report
+
+The notebook writes the figures and numbers of the report to `report/generated/`. After a run is committed, `./sync_report.sh <path to the local Overleaf clone>` copies them into the Overleaf project and pushes them.
+
 ## License
 
 - Code: MIT, see `LICENSE`.
