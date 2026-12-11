@@ -1,0 +1,447 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{OkCupid Job Sector Prediction}
+\subtitle{CRISP-DM project report}
+\author{Student B}
+\affiliation{\department{Student ID 12450449}\country{}}
+\renewcommand{\shortauthors}{Student B}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{a6c8b0b21176}. The run executed 7 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & OkCupid Job Sector Prediction (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12450450) and Student B (12450449), group 090 \\
+Run & \texttt{a6c8b0b21176} \\
+Execution bundle & \texttt{provenance/\allowbreak{}a6c8b0b21176/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (2,924 triples) \\
+Generated & 2026-12-11 15:12:50+01:00 \\
+Git commit & \texttt{8cf7cf3b\allowbreak{}7e5d7fc5\allowbreak{}bb728baa\allowbreak{}98200336\allowbreak{}1308801e} \\
+Environment & Python 3.12.7 on macOS-26.6.2-arm64-arm-64bit \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & -- \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Describe the datasets, Data Ingestion, Data Cleaning, Target Construction, Feature Engineering \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Increase Segment Reach}
+\begin{itemize}
+\item Reach of 10\% or More (measured by Segment Reach Increase): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Keep Segments Accurate}
+\begin{itemize}
+\item Segment Accuracy of 95\% or More (measured by Lowest Segment Accuracy): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict Job Sector}
+\begin{itemize}
+\item Accuracy of 40\% or More (measured by Accuracy): \emph{not evaluated}
+\item Macro-F1 of 35\% or More (measured by Macro F1): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Inferred Segments in Job Ads}, impact high, likelihood medium
+\begin{itemize}
+\item No Job Ads on Inferred Segments: \emph{not evaluated}
+\end{itemize}
+\item \textbf{Inferring Withheld Jobs}, impact high, likelihood high
+\begin{itemize}
+\item No Withheld Jobs Scored (measured by Excluded Users Scored): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Profiling Without Consent}, impact high, likelihood medium
+\begin{itemize}
+\item No Scoring Without Consent: \emph{not evaluated}
+\end{itemize}
+\item \textbf{Sex Bias}, impact medium, likelihood high
+\begin{itemize}
+\item Recall Gap of 10 or Less (measured by Max Sector Recall Gap): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Special-Category Profiling}, impact high, likelihood high
+\begin{itemize}
+\item No Special-Category Use (measured by Special-Category Features): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{okcupid\_profiles}
+59,946 public OkCupid profiles of users within 25 miles of San Francisco, collected in June 2012 and published by Kim and Escobedo-Land (2015), with 21 profile attributes and 10 essays. No license is specified at the source, and use rests on the explicit permission granted by OkCupid. Source:~\cite{data:okCupidProfilesCSV}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: okcupid\_profiles}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}okCupidProfilesCSV} \\
+URL & \url{https://www.kaggle.com/datasets/andrewmvd/okcupid-profiles} \\
+License & \url{https://www.kaggle.com/datasets/andrewmvd/okcupid-profiles} \\
+File & \texttt{okcupid\_\allowbreak{}profiles.\allowbreak{}csv} \\
+Size & 137307603 B, 59,946 rows, 31 columns \\
+SHA-256 & \texttt{2a4a29a9\allowbreak{}ec90c157\allowbreak{}bbdd2a0a\allowbreak{}4238c9cb\allowbreak{}4d2fb4af\allowbreak{}450c73e9\allowbreak{}ccb25de7\allowbreak{}fdfbbe9c} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:okCupidProfilesCSV} \emph{okcupid\_profiles}. Dataset. \url{https://www.kaggle.com/datasets/andrewmvd/okcupid-profiles} License: \url{https://www.kaggle.com/datasets/andrewmvd/okcupid-profiles}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student B & 15:12:34 & -- & okcupid\_\allowbreak{}profiles.csv $\rightarrow$ -- \\
+Data Ingestion & Data Understanding & Student B & 15:12:36 & 3.261 & okcupid\_\allowbreak{}profiles.csv $\rightarrow$ raw\_\allowbreak{}profiles \\
+Data Cleaning & Data Preparation & Student B & 15:12:46 & 0.3828 & raw\_\allowbreak{}profiles $\rightarrow$ clean\_\allowbreak{}profiles \\
+Target Construction & Data Preparation & Student B & 15:12:48 & 0.04802 & clean\_\allowbreak{}profiles $\rightarrow$ labelled\_\allowbreak{}set, scoring\_\allowbreak{}set \\
+Feature Engineering & Data Preparation & Student B & 15:12:49 & 0.1103 & labelled\_\allowbreak{}set, scoring\_\allowbreak{}set $\rightarrow$ labelled\_\allowbreak{}features, scoring\_\allowbreak{}features \\
+Data Splitting & Data Preparation & -- & 15:12:50 & 5.3e-05 & labelled\_\allowbreak{}features $\rightarrow$ -- \\
+Compile results & Results & -- & 15:12:50 & 0.000275 & raw\_\allowbreak{}profiles, clean\_\allowbreak{}profiles, labelled\_\allowbreak{}set, scoring\_\allowbreak{}set, labelled\_\allowbreak{}features, scoring\_\allowbreak{}features $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Ingestion}] Kaggle OkCupid Profiles (andrewmvd), 59,946 profiles with a total of 31 columns, downloaded on 08.12.2026. We decided to remove the 10 free-text essay columns (essay0-essay9), because they are not structured and would require a separate text-processing pipeline. In addition, essay1 ('What I'm doing with my life'), which is empty for 12.6\% of users, often states the job directly, so a model using it would most likely just look up the stated job instead of actually learning to predict it from the other attributes. \newline 2a: After dropping the essays, a total of 21 attributes remain: 3 numeric ones (age in years, height in inches, income in USD with -1 = 'rather not say'), last\_online as a text timestamp and 17 categorical attributes. Several categorical attributes combine two pieces of information (education: level + status, diet: type + strictness, religion and sign: value + attitude towards it; offspring and pets: two statements each), ethnicity (217 combinations) and speaks (7,647) hold several values per user. job is the ''source'' for the target variable. \newline 2c: Generic checks on all attributes were conducted: no duplicate rows were identified, missing values are frequent in optional fields (e.g. offspring 59.3\%, diet 40.7\%, religion 33.7\%, pets 33.2\%, drugs 23.5\%, job 13.7\%). The describe function shows -1 as minimum and also median of income, as 48,442 users (about 80\%) chose 'rather not say'. The 3 x IQR check flags 2 ages (109, 110), 62 heights (1 to 95 inches) as well as all 11,504 reported incomes (IQR = 0 because of the -1 code). Follow-up: 521 users claim \$1,000,000 while only 48 claim \$500,000; the \$1M claimers are most often artists, 'other' and students, so these entries are most likely not sincere and are therefore handled in data preparation. The value lists show compound categories and 1,683 'space camp' answers in education (most likely meant as a joke); 36,091 sign values contain the HTML code \&rsquo; also 91 users live outside the California area, although the data description says within 25 miles of San Francisco. Data provenance: the profiles were scraped from public OkCupid pages in June 2012 and published by Kim \& Escobedo-Land (2015) with OkCupid's permission; apart from removing usernames, no cleansing before publication is documented and all values are self-reported. \newline 2b: Target classes range from 8.2\% (service \& trades) to 22.1\% (STEM), which is a quite moderate imbalance. To measure the association of each attribute with job\_sector, the bias-corrected Cramer's V was chosen: a chi-square test alone only shows whether a relationship exists, and with 43,200 users practically every attribute would be significant (this was tested in a prior run); plain Cramer's V is inflated for attributes with many categories such as speaks or ethnicity. Strongest associations: education (0.32), sex (0.27) and age (0.19), followed by income (0.14) and location (0.14); all other attributes are comparatively''weak'' (\textless{}= 0.11). \newline 2d: Fig. 1 shows that STEM is about 82.7\% male, while health, education \& public is roughly 56.0\% female. Fig. 2 shows that students are comparatively younger than the other sectors with one student supposedly aged over 100 appears as an outlier. Fig. 3: blank-job users apparently tend to leave more profile fields empty (mean 4.3 vs. 2.3). Hypotheses: H1 education, age and sex are the strongest predictors; H2 the model will be less accurate for blank-job users because their profiles are sparser. \newline 2e: Ethnicity, religion and sexual orientation are special categories given the GDPR Art. 9; sex is the protected attribute for the bias evaluation. Small groups: bisexual 4.6\%, gay 9.3\%; Islam 0.2\% and Hinduism 0.8\% of users; a total of 950 users mention middle eastern ethnicity. Sex is unevenly spread across sectors (STEM 82.7\% male vs. 59.8\% men overall). The smallest class (service \& trades, 8.2\%) still has 3,556 users, so over- or under-sampling does not seem necessary for now; because of the class imbalance, macro-averaged metrics will be reported. \newline 2f: Blank-job users seem to differ at least slightly from labelled users: younger (31.0 vs. 32.4), more often female (45\% vs. 38\%) and more empty profile fields (4.3 vs. 2.3). Missing values might therefore not be totally random and the model will have the least information for exactly the users it should score. Further risks and bias: all values are self-reported and unverified (e.g. potential joke answers such as \$1M income or 'space camp') and the data describe San Francisco users in 2012, a tech-heavy population that most likely does not represent today's users too well. Questions with regard to sensitive data we couldn't answer ourselves: Do drinks, smokes and drugs count as health data under the GDPR? Also other questions that came up during this stage: Why do users choose 'other' as job, is the job list incomplete?, How representative were OkCupid users of the San Francisco population in 2012? \newline 2g: Required preprocessing in later stage includes (probably not a complete list at this point): fix HTML codes and decode income -1, also treat implausible income, height and age values + build the target and user roles; remove ethnicity, religion and orientation from the features and recode the diet values kosher and halal; split compound attributes; keep missing values as an explicit category since missingness could still carry useful information.
+\item[{Data Cleaning}] 3a: Cleaning, no rows removed: HTML codes (e.g. '\&rsquo;', 36,091 values in sign) converted to normal characters in all text columns, negative incomes were set to NaN, instead of -1 'rather not say' (48,442 values), incomes of \$1,000,000 or more set to missing as they seem quite implausible (521 values: only 48 users claim \$500,000, and the \$1M claimers are mostly artists, 'other' and students), a flag column was used however (income\_1m\_flag) that keeps the fact that this answer was chosen, values more than 3 x IQR outside the quartiles set to missing for height (height: outside 51-86 inches, 62 values were affected here); ages above 100 set to missing (which only applies to two values). \newline 3b: Steps that were considered but not applied: setting the 1,683 'space camp' education answers to missing, instead they are kept as their own category because users chose this option on purpose. Removing whole rows with implausible values was not applied, since this would also throw away the valid attributes of these users. The 3 x IQR height rule may also remove real heights of users with dwarfism, the standard rule is kept for now, but we are aware of this (we will either note this as a limitation or wait on the official feedback for the interim submission).
+\item[{Target Construction}] 3a: Target job\_sector built from job with the six-sector mapping (SECTOR\_MAP): 43,200 labelled users. The 8,198 users with a blank job form the scoring set and are scored with the final model as the main use case; BSC1 measures the reach on them. 8,548 users are excluded: 'other' and 'rather not say', because predicting a sector for them would contradict or override their actual answer, and 'unemployed' and 'retired', because they describe a situation and not a sector. \newline 3b: Limitations: the target can only be learned from users who stated a job, but blank-job users differ (typically younger, more often female, more empty fields), so test results on labelled users will likely overestimate performance on the scoring set; some blank-job users are probably unemployed or retired and will still receive a sector. The IQR height limits were computed on all users before the train/test split; with 59,946 values the influence of later test users on the quartiles is negligible.
+\item[{Feature Engineering}] 3a/3c: Derived attributes (row by row, nothing learned from the data), each motivated by the data understanding: education split into status (graduated / working on / dropped out) and level, because education seems to be the strongest predictor as was identified earlier but mixes both pieces of information in 32 values. income\_reported is another derived attribute, because income is missing for 81\% after cleaning and reporting differs strongly between labelled and blank-job users; n\_empty\_fields, since blank-job users leave far more fields empty (see 2f). Potential attributes that were identified but not implemented: splitting diet, religion and sign into value and attitude (only weakly associated with the sector, \textless{}= 0.12, so little expected gain); ethnicity flags (special category, removed with religion and orientation, risk R3); number of languages from speaks (weak association, 0.07); days since last online (no indication that this activity could actively relate to the job, at most due to high workload and stress like in Banking for instance). \newline 3d: Possible external data sources: US Census American Community Survey occupation shares for San Francisco (to compare our sector distribution with the real workforce, data from the base year would be needed though), BLS occupational wage statistics (to check income plausibility per job), and census data per city (median income and education level as context features). \newline 3c: n\_empty\_fields is computed after cleaning, so missing incomes now count as empty; this is why it is higher here (3.1 labelled vs. 5.3 blank-job users) than in 2f (2.3 vs. 4.3), where income -1 still counted as a filled value. \newline R3: ethnicity, religion and orientation are not in the feature sets; the diet values kosher and halal of 150 users are recoded to the matching other value.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}profiles} & Data Ingestion & okcupid\_\allowbreak{}profiles.csv & \texttt{48d7f0acc150} & -- \\
+\texttt{clean\_\allowbreak{}profiles} & Data Cleaning & raw\_\allowbreak{}profiles & \texttt{934019eb7ea2} & -- \\
+\texttt{labelled\_\allowbreak{}set} & Target Construction & clean\_\allowbreak{}profiles & \texttt{d175d286f481} & -- \\
+\texttt{scoring\_\allowbreak{}set} & Target Construction & clean\_\allowbreak{}profiles & \texttt{fe62f0423cf7} & -- \\
+\texttt{labelled\_\allowbreak{}features} & Feature Engineering & labelled\_\allowbreak{}set, scoring\_\allowbreak{}set & \texttt{a2874d3e8ce6} & -- \\
+\texttt{scoring\_\allowbreak{}features} & Feature Engineering & labelled\_\allowbreak{}set, scoring\_\allowbreak{}set & \texttt{7ca612bb7c90} & -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_profiles}
+59,946 rows, 21 columns; generated by Data Ingestion.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{age} & Integer & 0 & 54 & 18 & 110 & 32.34 & 30 & 9.453 \\
+\texttt{status} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{sex} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{orientation} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{body\_\allowbreak{}type} & Text & 5296 & 12 & -- & -- & -- & -- & -- \\
+\texttt{diet} & Text & 24,395 & 18 & -- & -- & -- & -- & -- \\
+\texttt{drinks} & Text & 2985 & 6 & -- & -- & -- & -- & -- \\
+\texttt{drugs} & Text & 14,080 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education} & Text & 6628 & 32 & -- & -- & -- & -- & -- \\
+\texttt{ethnicity} & Text & 5680 & 217 & -- & -- & -- & -- & -- \\
+\texttt{height} & Float & 3 & 60 & 1 & 95 & 68.3 & 68 & 3.995 \\
+\texttt{income} & Integer & 0 & 13 & -1 & 1,000,000 & 20,033 & -1 & 97,346 \\
+\texttt{job} & Text & 8198 & 21 & -- & -- & -- & -- & -- \\
+\texttt{last\_\allowbreak{}online} & Text & 0 & 30,123 & -- & -- & -- & -- & -- \\
+\texttt{location} & Text & 0 & 199 & -- & -- & -- & -- & -- \\
+\texttt{offspring} & Text & 35,561 & 15 & -- & -- & -- & -- & -- \\
+\texttt{pets} & Text & 19,921 & 15 & -- & -- & -- & -- & -- \\
+\texttt{religion} & Text & 20,226 & 45 & -- & -- & -- & -- & -- \\
+\texttt{sign} & Text & 11,056 & 48 & -- & -- & -- & -- & -- \\
+\texttt{smokes} & Text & 5512 & 5 & -- & -- & -- & -- & -- \\
+\texttt{speaks} & Text & 50 & 7647 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{clean\_profiles}
+59,946 rows, 22 columns; generated by Data Cleaning.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{age} & Float & 2 & 52 & 18 & 69 & 32.34 & 30 & 9.442 \\
+\texttt{status} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{sex} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{orientation} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{body\_\allowbreak{}type} & Text & 5296 & 12 & -- & -- & -- & -- & -- \\
+\texttt{diet} & Text & 24,395 & 18 & -- & -- & -- & -- & -- \\
+\texttt{drinks} & Text & 2985 & 6 & -- & -- & -- & -- & -- \\
+\texttt{drugs} & Text & 14,080 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education} & Text & 6628 & 32 & -- & -- & -- & -- & -- \\
+\texttt{ethnicity} & Text & 5680 & 217 & -- & -- & -- & -- & -- \\
+\texttt{height} & Float & 65 & 36 & 51 & 86 & 68.3 & 68 & 3.86 \\
+\texttt{income} & Float & 48,963 & 11 & 20,000 & 500,000 & 61,910 & 50,000 & 51,403 \\
+\texttt{job} & Text & 8198 & 21 & -- & -- & -- & -- & -- \\
+\texttt{last\_\allowbreak{}online} & Text & 0 & 30,123 & -- & -- & -- & -- & -- \\
+\texttt{location} & Text & 0 & 199 & -- & -- & -- & -- & -- \\
+\texttt{offspring} & Text & 35,561 & 15 & -- & -- & -- & -- & -- \\
+\texttt{pets} & Text & 19,921 & 15 & -- & -- & -- & -- & -- \\
+\texttt{religion} & Text & 20,226 & 45 & -- & -- & -- & -- & -- \\
+\texttt{sign} & Text & 11,056 & 48 & -- & -- & -- & -- & -- \\
+\texttt{smokes} & Text & 5512 & 5 & -- & -- & -- & -- & -- \\
+\texttt{speaks} & Text & 50 & 7647 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}1m\_\allowbreak{}flag} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{labelled\_set}
+43,200 rows, 23 columns; generated by Target Construction.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{age} & Float & 1 & 52 & 18 & 69 & 32.41 & 30 & 9.276 \\
+\texttt{status} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{sex} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{orientation} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{body\_\allowbreak{}type} & Text & 3329 & 12 & -- & -- & -- & -- & -- \\
+\texttt{diet} & Text & 16,499 & 18 & -- & -- & -- & -- & -- \\
+\texttt{drinks} & Text & 1345 & 6 & -- & -- & -- & -- & -- \\
+\texttt{drugs} & Text & 9926 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education} & Text & 2761 & 32 & -- & -- & -- & -- & -- \\
+\texttt{ethnicity} & Text & 3367 & 192 & -- & -- & -- & -- & -- \\
+\texttt{height} & Float & 36 & 36 & 51 & 86 & 68.42 & 69 & 3.832 \\
+\texttt{income} & Float & 34,219 & 11 & 20,000 & 500,000 & 64,952 & 50,000 & 51,945 \\
+\texttt{job} & Text & 0 & 17 & -- & -- & -- & -- & -- \\
+\texttt{last\_\allowbreak{}online} & Text & 0 & 23,105 & -- & -- & -- & -- & -- \\
+\texttt{location} & Text & 0 & 168 & -- & -- & -- & -- & -- \\
+\texttt{offspring} & Text & 24,787 & 15 & -- & -- & -- & -- & -- \\
+\texttt{pets} & Text & 12,862 & 15 & -- & -- & -- & -- & -- \\
+\texttt{religion} & Text & 12,931 & 45 & -- & -- & -- & -- & -- \\
+\texttt{sign} & Text & 6825 & 48 & -- & -- & -- & -- & -- \\
+\texttt{smokes} & Text & 3077 & 5 & -- & -- & -- & -- & -- \\
+\texttt{speaks} & Text & 32 & 6359 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}1m\_\allowbreak{}flag} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{job\_\allowbreak{}sector} & Text & 0 & 6 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{scoring\_set}
+8198 rows, 22 columns; generated by Target Construction.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{age} & Float & 1 & 52 & 18 & 69 & 30.97 & 29 & 8.864 \\
+\texttt{status} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{sex} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{orientation} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{body\_\allowbreak{}type} & Text & 1339 & 12 & -- & -- & -- & -- & -- \\
+\texttt{diet} & Text & 4703 & 18 & -- & -- & -- & -- & -- \\
+\texttt{drinks} & Text & 1405 & 6 & -- & -- & -- & -- & -- \\
+\texttt{drugs} & Text & 2321 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education} & Text & 3055 & 31 & -- & -- & -- & -- & -- \\
+\texttt{ethnicity} & Text & 1618 & 106 & -- & -- & -- & -- & -- \\
+\texttt{height} & Float & 18 & 29 & 55 & 84 & 68.06 & 68 & 3.904 \\
+\texttt{income} & Float & 7897 & 11 & 20,000 & 500,000 & 74,452 & 60,000 & 72,536 \\
+\texttt{job} & Text & 8198 & 0 & -- & -- & -- & -- & -- \\
+\texttt{last\_\allowbreak{}online} & Text & 0 & 6690 & -- & -- & -- & -- & -- \\
+\texttt{location} & Text & 0 & 93 & -- & -- & -- & -- & -- \\
+\texttt{offspring} & Text & 6200 & 15 & -- & -- & -- & -- & -- \\
+\texttt{pets} & Text & 4739 & 15 & -- & -- & -- & -- & -- \\
+\texttt{religion} & Text & 4892 & 44 & -- & -- & -- & -- & -- \\
+\texttt{sign} & Text & 3237 & 48 & -- & -- & -- & -- & -- \\
+\texttt{smokes} & Text & 1892 & 5 & -- & -- & -- & -- & -- \\
+\texttt{speaks} & Text & 16 & 1146 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}1m\_\allowbreak{}flag} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{labelled\_features}
+43,200 rows, 24 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{age} & Float & 1 & 52 & 18 & 69 & 32.41 & 30 & 9.276 \\
+\texttt{status} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{sex} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{body\_\allowbreak{}type} & Text & 3329 & 12 & -- & -- & -- & -- & -- \\
+\texttt{diet} & Text & 16,499 & 12 & -- & -- & -- & -- & -- \\
+\texttt{drinks} & Text & 1345 & 6 & -- & -- & -- & -- & -- \\
+\texttt{drugs} & Text & 9926 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education} & Text & 2761 & 32 & -- & -- & -- & -- & -- \\
+\texttt{height} & Float & 36 & 36 & 51 & 86 & 68.42 & 69 & 3.832 \\
+\texttt{income} & Float & 34,219 & 11 & 20,000 & 500,000 & 64,952 & 50,000 & 51,945 \\
+\texttt{job} & Text & 0 & 17 & -- & -- & -- & -- & -- \\
+\texttt{last\_\allowbreak{}online} & Text & 0 & 23,105 & -- & -- & -- & -- & -- \\
+\texttt{location} & Text & 0 & 168 & -- & -- & -- & -- & -- \\
+\texttt{offspring} & Text & 24,787 & 15 & -- & -- & -- & -- & -- \\
+\texttt{pets} & Text & 12,862 & 15 & -- & -- & -- & -- & -- \\
+\texttt{sign} & Text & 6825 & 48 & -- & -- & -- & -- & -- \\
+\texttt{smokes} & Text & 3077 & 5 & -- & -- & -- & -- & -- \\
+\texttt{speaks} & Text & 32 & 6359 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}1m\_\allowbreak{}flag} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{job\_\allowbreak{}sector} & Text & 0 & 6 & -- & -- & -- & -- & -- \\
+\texttt{education\_\allowbreak{}status} & Text & 3667 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education\_\allowbreak{}level} & Text & 2761 & 8 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}reported} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{n\_\allowbreak{}empty\_\allowbreak{}fields} & Integer & 0 & 13 & 0 & 12 & 3.055 & 3 & 1.752 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{scoring\_features}
+8198 rows, 23 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{age} & Float & 1 & 52 & 18 & 69 & 30.97 & 29 & 8.864 \\
+\texttt{status} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{sex} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{body\_\allowbreak{}type} & Text & 1339 & 12 & -- & -- & -- & -- & -- \\
+\texttt{diet} & Text & 4703 & 12 & -- & -- & -- & -- & -- \\
+\texttt{drinks} & Text & 1405 & 6 & -- & -- & -- & -- & -- \\
+\texttt{drugs} & Text & 2321 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education} & Text & 3055 & 31 & -- & -- & -- & -- & -- \\
+\texttt{height} & Float & 18 & 29 & 55 & 84 & 68.06 & 68 & 3.904 \\
+\texttt{income} & Float & 7897 & 11 & 20,000 & 500,000 & 74,452 & 60,000 & 72,536 \\
+\texttt{job} & Text & 8198 & 0 & -- & -- & -- & -- & -- \\
+\texttt{last\_\allowbreak{}online} & Text & 0 & 6690 & -- & -- & -- & -- & -- \\
+\texttt{location} & Text & 0 & 93 & -- & -- & -- & -- & -- \\
+\texttt{offspring} & Text & 6200 & 15 & -- & -- & -- & -- & -- \\
+\texttt{pets} & Text & 4739 & 15 & -- & -- & -- & -- & -- \\
+\texttt{sign} & Text & 3237 & 48 & -- & -- & -- & -- & -- \\
+\texttt{smokes} & Text & 1892 & 5 & -- & -- & -- & -- & -- \\
+\texttt{speaks} & Text & 16 & 1146 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}1m\_\allowbreak{}flag} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{education\_\allowbreak{}status} & Text & 3297 & 3 & -- & -- & -- & -- & -- \\
+\texttt{education\_\allowbreak{}level} & Text & 3055 & 8 & -- & -- & -- & -- & -- \\
+\texttt{income\_\allowbreak{}reported} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{n\_\allowbreak{}empty\_\allowbreak{}fields} & Integer & 0 & 14 & 0 & 13 & 5.286 & 5 & 2.296 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.12.7 on macOS-26.6.2-arm64-arm-64bit, with these imported packages:
+\begin{multicols}{3}\footnotesize
+appnope \hfill 1.0.0\\
+arrow \hfill 1.4.0\\
+attrs \hfill 26.1.0\\
+charset-normalizer \hfill 3.5.3\\
+choreographer \hfill 1.4.0\\
+comm \hfill 0.2.3\\
+debugpy \hfill 1.8.22\\
+fastjsonschema \hfill 2.22.3\\
+fqdn \hfill 1.6.0\\
+idna \hfill 3.22\\
+ipykernel \hfill 7.4.0\\
+ipython \hfill 9.19.1\\
+isodate \hfill 0.7.2\\
+isoduration \hfill 20.11.0\\
+jsonpointer \hfill 3.12\\
+jsonschema \hfill 4.26.0\\
+jsonschema-specifications \hfill 2025.9.1\\
+jupyter\_client \hfill 8.10.0\\
+jupyter\_core \hfill 5.9.1\\
+kaleido \hfill 1.5.2\\
+lark \hfill 1.3.1\\
+logistro \hfill 2.0.1\\
+narwhals \hfill 2.31.0\\
+nbformat \hfill 5.11.1\\
+numpy \hfill 2.5.5\\
+packaging \hfill 26.4\\
+pandas \hfill 2.3.3\\
+pillow \hfill 13.0.0\\
+platformdirs \hfill 4.14.10\\
+plotly \hfill 7.2.0\\
+psutil \hfill 7.2.2\\
+Pygments \hfill 2.21.0\\
+pyparsing \hfill 3.3.3\\
+python-dateutil \hfill 4.0.0\\
+pytz \hfill 2026.6\\
+pyzmq \hfill 27.3.0\\
+rdflib \hfill 6.2.0\\
+referencing \hfill 0.37.0\\
+rfc3339-validator \hfill 0.1.4\\
+rfc3986-validator \hfill 0.1.1\\
+rfc3987-syntax \hfill 1.1.0\\
+rpds-py \hfill 2026.9.1\\
+scipy \hfill 1.18.1\\
+setuptools \hfill 65.4.0\\
+simplejson \hfill 4.3.0\\
+six \hfill 1.17.0\\
+SPARQLWrapper \hfill 2.0.0\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.6.2\\
+traitlets \hfill 5.16.1\\
+typing\_extensions \hfill 4.16.0\\
+uri-template \hfill 1.3.0\\
+webcolors \hfill 25.10.0\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}a6c8b0b21176}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 28,648 \\
+\texttt{02\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 25,266 \\
+\texttt{03\_\allowbreak{}targetConstruction.\allowbreak{}trace.\allowbreak{}ttl} & 48,507 \\
+\texttt{04\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 56,508 \\
+\texttt{05\_\allowbreak{}dataSplitting.\allowbreak{}trace.\allowbreak{}ttl} & 1130 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1231 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 6984 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 175,271 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}

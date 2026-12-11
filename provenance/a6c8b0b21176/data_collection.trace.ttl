@@ -1,0 +1,168 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr090/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_a6c8b0b21176_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-11T15:12:34+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:35+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_b, res:exec_a6c8b0b21176_environment ;
+    prov:used res:exec_a6c8b0b21176_okCupidProfilesCSV_file .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "okcupid_profiles.csv" ;
+    sc:contentSize "137307603 B" ;
+    sc:sha256 "2a4a29a9ec90c157bbdd2a0a4238c9cb4d2fb4af450c73e9ccb25de7fdfbbe9c" ;
+    sc:encodingFormat "text/csv" ;
+    cr:recordSet res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records .
+
+res:okCupidProfilesCSV
+    sc:distribution res:exec_a6c8b0b21176_okCupidProfilesCSV_file .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_age_1, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_status_2, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sex_3, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_orientation_4, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_body_type_5, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_diet_6, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drinks_7, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drugs_8, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_education_9, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_ethnicity_10, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_height_11, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_income_12, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_job_13, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_last_online_14, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_location_15, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_offspring_16, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_pets_17, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_religion_18, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sign_19, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_smokes_20, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_speaks_21, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay0_22, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay1_23, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay2_24, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay3_25, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay4_26, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay5_27, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay6_28, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay7_29, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay8_30, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay9_31 .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_age_1
+    a cr:Field ;
+    sc:name "age" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_status_2
+    a cr:Field ;
+    sc:name "status" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sex_3
+    a cr:Field ;
+    sc:name "sex" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_orientation_4
+    a cr:Field ;
+    sc:name "orientation" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_body_type_5
+    a cr:Field ;
+    sc:name "body_type" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_diet_6
+    a cr:Field ;
+    sc:name "diet" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drinks_7
+    a cr:Field ;
+    sc:name "drinks" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drugs_8
+    a cr:Field ;
+    sc:name "drugs" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_education_9
+    a cr:Field ;
+    sc:name "education" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_ethnicity_10
+    a cr:Field ;
+    sc:name "ethnicity" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_height_11
+    a cr:Field ;
+    sc:name "height" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_income_12
+    a cr:Field ;
+    sc:name "income" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_job_13
+    a cr:Field ;
+    sc:name "job" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_last_online_14
+    a cr:Field ;
+    sc:name "last_online" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_location_15
+    a cr:Field ;
+    sc:name "location" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_offspring_16
+    a cr:Field ;
+    sc:name "offspring" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_pets_17
+    a cr:Field ;
+    sc:name "pets" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_religion_18
+    a cr:Field ;
+    sc:name "religion" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sign_19
+    a cr:Field ;
+    sc:name "sign" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_smokes_20
+    a cr:Field ;
+    sc:name "smokes" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_speaks_21
+    a cr:Field ;
+    sc:name "speaks" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay0_22
+    a cr:Field ;
+    sc:name "essay0" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay1_23
+    a cr:Field ;
+    sc:name "essay1" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay2_24
+    a cr:Field ;
+    sc:name "essay2" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay3_25
+    a cr:Field ;
+    sc:name "essay3" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay4_26
+    a cr:Field ;
+    sc:name "essay4" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay5_27
+    a cr:Field ;
+    sc:name "essay5" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay6_28
+    a cr:Field ;
+    sc:name "essay6" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay7_29
+    a cr:Field ;
+    sc:name "essay7" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay8_30
+    a cr:Field ;
+    sc:name "essay8" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay9_31
+    a cr:Field ;
+    sc:name "essay9" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "59946"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_data_collection .
+

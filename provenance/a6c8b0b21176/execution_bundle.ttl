@@ -1,0 +1,3934 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr090/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bundle_a6c8b0b21176
+    a prov:Bundle, prov:Entity ;
+    rdfs:label "OkCupid Job Sector Prediction execution bundle, run a6c8b0b21176"@en ;
+    prov:wasDerivedFrom res:bi2025_project ;
+    prov:generatedAtTime "2026-12-11T15:12:50+01:00"^^xsd:dateTime ;
+    prov:wasAttributedTo res:student_b ;
+    beam:gitCommit "8cf7cf3b7e5d7fc5bb728baa982003361308801e" .
+
+res:exec_a6c8b0b21176_environment
+    a prov:SoftwareAgent, sc:SoftwareApplication ;
+    sc:name "Python" ;
+    sc:softwareVersion "3.12.7" ;
+    sc:operatingSystem "macOS-26.6.2-arm64-arm-64bit" ;
+    sc:softwareRequirements res:exec_a6c8b0b21176_environment_Pygments, res:exec_a6c8b0b21176_environment_SPARQLWrapper, res:exec_a6c8b0b21176_environment_appnope, res:exec_a6c8b0b21176_environment_arrow, res:exec_a6c8b0b21176_environment_attrs, res:exec_a6c8b0b21176_environment_charset_normalizer, res:exec_a6c8b0b21176_environment_choreographer, res:exec_a6c8b0b21176_environment_comm, res:exec_a6c8b0b21176_environment_debugpy, res:exec_a6c8b0b21176_environment_fastjsonschema, res:exec_a6c8b0b21176_environment_fqdn, res:exec_a6c8b0b21176_environment_idna, res:exec_a6c8b0b21176_environment_ipykernel, res:exec_a6c8b0b21176_environment_ipython, res:exec_a6c8b0b21176_environment_isodate, res:exec_a6c8b0b21176_environment_isoduration, res:exec_a6c8b0b21176_environment_jsonpointer, res:exec_a6c8b0b21176_environment_jsonschema, res:exec_a6c8b0b21176_environment_jsonschema_specifications, res:exec_a6c8b0b21176_environment_jupyter_client, res:exec_a6c8b0b21176_environment_jupyter_core, res:exec_a6c8b0b21176_environment_kaleido, res:exec_a6c8b0b21176_environment_lark, res:exec_a6c8b0b21176_environment_logistro, res:exec_a6c8b0b21176_environment_narwhals, res:exec_a6c8b0b21176_environment_nbformat, res:exec_a6c8b0b21176_environment_numpy, res:exec_a6c8b0b21176_environment_packaging, res:exec_a6c8b0b21176_environment_pandas, res:exec_a6c8b0b21176_environment_pillow, res:exec_a6c8b0b21176_environment_platformdirs, res:exec_a6c8b0b21176_environment_plotly, res:exec_a6c8b0b21176_environment_psutil, res:exec_a6c8b0b21176_environment_pyparsing, res:exec_a6c8b0b21176_environment_python_dateutil, res:exec_a6c8b0b21176_environment_pytz, res:exec_a6c8b0b21176_environment_pyzmq, res:exec_a6c8b0b21176_environment_rdflib, res:exec_a6c8b0b21176_environment_referencing, res:exec_a6c8b0b21176_environment_rfc3339_validator, res:exec_a6c8b0b21176_environment_rfc3986_validator, res:exec_a6c8b0b21176_environment_rfc3987_syntax, res:exec_a6c8b0b21176_environment_rpds_py, res:exec_a6c8b0b21176_environment_scipy, res:exec_a6c8b0b21176_environment_setuptools, res:exec_a6c8b0b21176_environment_simplejson, res:exec_a6c8b0b21176_environment_six, res:exec_a6c8b0b21176_environment_starvers, res:exec_a6c8b0b21176_environment_tornado, res:exec_a6c8b0b21176_environment_traitlets, res:exec_a6c8b0b21176_environment_typing_extensions, res:exec_a6c8b0b21176_environment_uri_template, res:exec_a6c8b0b21176_environment_webcolors .
+
+res:exec_a6c8b0b21176_environment_Pygments
+    a sc:SoftwareApplication ;
+    sc:name "Pygments" ;
+    sc:softwareVersion "2.21.0" .
+
+res:exec_a6c8b0b21176_environment_SPARQLWrapper
+    a sc:SoftwareApplication ;
+    sc:name "SPARQLWrapper" ;
+    sc:softwareVersion "2.0.0" .
+
+res:exec_a6c8b0b21176_environment_appnope
+    a sc:SoftwareApplication ;
+    sc:name "appnope" ;
+    sc:softwareVersion "1.0.0" .
+
+res:exec_a6c8b0b21176_environment_arrow
+    a sc:SoftwareApplication ;
+    sc:name "arrow" ;
+    sc:softwareVersion "1.4.0" .
+
+res:exec_a6c8b0b21176_environment_attrs
+    a sc:SoftwareApplication ;
+    sc:name "attrs" ;
+    sc:softwareVersion "26.1.0" .
+
+res:exec_a6c8b0b21176_environment_charset_normalizer
+    a sc:SoftwareApplication ;
+    sc:name "charset-normalizer" ;
+    sc:softwareVersion "3.5.3" .
+
+res:exec_a6c8b0b21176_environment_choreographer
+    a sc:SoftwareApplication ;
+    sc:name "choreographer" ;
+    sc:softwareVersion "1.4.0" .
+
+res:exec_a6c8b0b21176_environment_comm
+    a sc:SoftwareApplication ;
+    sc:name "comm" ;
+    sc:softwareVersion "0.2.3" .
+
+res:exec_a6c8b0b21176_environment_debugpy
+    a sc:SoftwareApplication ;
+    sc:name "debugpy" ;
+    sc:softwareVersion "1.8.22" .
+
+res:exec_a6c8b0b21176_environment_fastjsonschema
+    a sc:SoftwareApplication ;
+    sc:name "fastjsonschema" ;
+    sc:softwareVersion "2.22.3" .
+
+res:exec_a6c8b0b21176_environment_fqdn
+    a sc:SoftwareApplication ;
+    sc:name "fqdn" ;
+    sc:softwareVersion "1.6.0" .
+
+res:exec_a6c8b0b21176_environment_idna
+    a sc:SoftwareApplication ;
+    sc:name "idna" ;
+    sc:softwareVersion "3.22" .
+
+res:exec_a6c8b0b21176_environment_ipykernel
+    a sc:SoftwareApplication ;
+    sc:name "ipykernel" ;
+    sc:softwareVersion "7.4.0" .
+
+res:exec_a6c8b0b21176_environment_ipython
+    a sc:SoftwareApplication ;
+    sc:name "ipython" ;
+    sc:softwareVersion "9.19.1" .
+
+res:exec_a6c8b0b21176_environment_isodate
+    a sc:SoftwareApplication ;
+    sc:name "isodate" ;
+    sc:softwareVersion "0.7.2" .
+
+res:exec_a6c8b0b21176_environment_isoduration
+    a sc:SoftwareApplication ;
+    sc:name "isoduration" ;
+    sc:softwareVersion "20.11.0" .
+
+res:exec_a6c8b0b21176_environment_jsonpointer
+    a sc:SoftwareApplication ;
+    sc:name "jsonpointer" ;
+    sc:softwareVersion "3.12" .
+
+res:exec_a6c8b0b21176_environment_jsonschema
+    a sc:SoftwareApplication ;
+    sc:name "jsonschema" ;
+    sc:softwareVersion "4.26.0" .
+
+res:exec_a6c8b0b21176_environment_jsonschema_specifications
+    a sc:SoftwareApplication ;
+    sc:name "jsonschema-specifications" ;
+    sc:softwareVersion "2025.9.1" .
+
+res:exec_a6c8b0b21176_environment_jupyter_client
+    a sc:SoftwareApplication ;
+    sc:name "jupyter_client" ;
+    sc:softwareVersion "8.10.0" .
+
+res:exec_a6c8b0b21176_environment_jupyter_core
+    a sc:SoftwareApplication ;
+    sc:name "jupyter_core" ;
+    sc:softwareVersion "5.9.1" .
+
+res:exec_a6c8b0b21176_environment_kaleido
+    a sc:SoftwareApplication ;
+    sc:name "kaleido" ;
+    sc:softwareVersion "1.5.2" .
+
+res:exec_a6c8b0b21176_environment_lark
+    a sc:SoftwareApplication ;
+    sc:name "lark" ;
+    sc:softwareVersion "1.3.1" .
+
+res:exec_a6c8b0b21176_environment_logistro
+    a sc:SoftwareApplication ;
+    sc:name "logistro" ;
+    sc:softwareVersion "2.0.1" .
+
+res:exec_a6c8b0b21176_environment_narwhals
+    a sc:SoftwareApplication ;
+    sc:name "narwhals" ;
+    sc:softwareVersion "2.31.0" .
+
+res:exec_a6c8b0b21176_environment_nbformat
+    a sc:SoftwareApplication ;
+    sc:name "nbformat" ;
+    sc:softwareVersion "5.11.1" .
+
+res:exec_a6c8b0b21176_environment_numpy
+    a sc:SoftwareApplication ;
+    sc:name "numpy" ;
+    sc:softwareVersion "2.5.5" .
+
+res:exec_a6c8b0b21176_environment_packaging
+    a sc:SoftwareApplication ;
+    sc:name "packaging" ;
+    sc:softwareVersion "26.4" .
+
+res:exec_a6c8b0b21176_environment_pandas
+    a sc:SoftwareApplication ;
+    sc:name "pandas" ;
+    sc:softwareVersion "2.3.3" .
+
+res:exec_a6c8b0b21176_environment_pillow
+    a sc:SoftwareApplication ;
+    sc:name "pillow" ;
+    sc:softwareVersion "13.0.0" .
+
+res:exec_a6c8b0b21176_environment_platformdirs
+    a sc:SoftwareApplication ;
+    sc:name "platformdirs" ;
+    sc:softwareVersion "4.14.10" .
+
+res:exec_a6c8b0b21176_environment_plotly
+    a sc:SoftwareApplication ;
+    sc:name "plotly" ;
+    sc:softwareVersion "7.2.0" .
+
+res:exec_a6c8b0b21176_environment_psutil
+    a sc:SoftwareApplication ;
+    sc:name "psutil" ;
+    sc:softwareVersion "7.2.2" .
+
+res:exec_a6c8b0b21176_environment_pyparsing
+    a sc:SoftwareApplication ;
+    sc:name "pyparsing" ;
+    sc:softwareVersion "3.3.3" .
+
+res:exec_a6c8b0b21176_environment_python_dateutil
+    a sc:SoftwareApplication ;
+    sc:name "python-dateutil" ;
+    sc:softwareVersion "4.0.0" .
+
+res:exec_a6c8b0b21176_environment_pytz
+    a sc:SoftwareApplication ;
+    sc:name "pytz" ;
+    sc:softwareVersion "2026.6" .
+
+res:exec_a6c8b0b21176_environment_pyzmq
+    a sc:SoftwareApplication ;
+    sc:name "pyzmq" ;
+    sc:softwareVersion "27.3.0" .
+
+res:exec_a6c8b0b21176_environment_rdflib
+    a sc:SoftwareApplication ;
+    sc:name "rdflib" ;
+    sc:softwareVersion "6.2.0" .
+
+res:exec_a6c8b0b21176_environment_referencing
+    a sc:SoftwareApplication ;
+    sc:name "referencing" ;
+    sc:softwareVersion "0.37.0" .
+
+res:exec_a6c8b0b21176_environment_rfc3339_validator
+    a sc:SoftwareApplication ;
+    sc:name "rfc3339-validator" ;
+    sc:softwareVersion "0.1.4" .
+
+res:exec_a6c8b0b21176_environment_rfc3986_validator
+    a sc:SoftwareApplication ;
+    sc:name "rfc3986-validator" ;
+    sc:softwareVersion "0.1.1" .
+
+res:exec_a6c8b0b21176_environment_rfc3987_syntax
+    a sc:SoftwareApplication ;
+    sc:name "rfc3987-syntax" ;
+    sc:softwareVersion "1.1.0" .
+
+res:exec_a6c8b0b21176_environment_rpds_py
+    a sc:SoftwareApplication ;
+    sc:name "rpds-py" ;
+    sc:softwareVersion "2026.9.1" .
+
+res:exec_a6c8b0b21176_environment_scipy
+    a sc:SoftwareApplication ;
+    sc:name "scipy" ;
+    sc:softwareVersion "1.18.1" .
+
+res:exec_a6c8b0b21176_environment_setuptools
+    a sc:SoftwareApplication ;
+    sc:name "setuptools" ;
+    sc:softwareVersion "65.4.0" .
+
+res:exec_a6c8b0b21176_environment_simplejson
+    a sc:SoftwareApplication ;
+    sc:name "simplejson" ;
+    sc:softwareVersion "4.3.0" .
+
+res:exec_a6c8b0b21176_environment_six
+    a sc:SoftwareApplication ;
+    sc:name "six" ;
+    sc:softwareVersion "1.17.0" .
+
+res:exec_a6c8b0b21176_environment_starvers
+    a sc:SoftwareApplication ;
+    sc:name "starvers" ;
+    sc:softwareVersion "0.8.5" .
+
+res:exec_a6c8b0b21176_environment_tornado
+    a sc:SoftwareApplication ;
+    sc:name "tornado" ;
+    sc:softwareVersion "6.6.2" .
+
+res:exec_a6c8b0b21176_environment_traitlets
+    a sc:SoftwareApplication ;
+    sc:name "traitlets" ;
+    sc:softwareVersion "5.16.1" .
+
+res:exec_a6c8b0b21176_environment_typing_extensions
+    a sc:SoftwareApplication ;
+    sc:name "typing_extensions" ;
+    sc:softwareVersion "4.16.0" .
+
+res:exec_a6c8b0b21176_environment_uri_template
+    a sc:SoftwareApplication ;
+    sc:name "uri-template" ;
+    sc:softwareVersion "1.3.0" .
+
+res:exec_a6c8b0b21176_environment_webcolors
+    a sc:SoftwareApplication ;
+    sc:name "webcolors" ;
+    sc:softwareVersion "25.10.0" .
+
+res:bi2025_project
+    beam:hasStakeholder res:student_a, res:student_b ;
+    bi:hasStudent res:student_a, res:student_b ;
+    bi:groupNumber "090" .
+
+res:student_a
+    a bi:Student, beam:Stakeholder, prov:Person ;
+    rdfs:label "Student A"@en ;
+    bi:studentRole bi:StudentA ;
+    bi:studentId "12450450" .
+
+res:student_b
+    a bi:Student, beam:Stakeholder, prov:Person ;
+    rdfs:label "Student B"@en ;
+    bi:studentRole bi:StudentB ;
+    bi:studentId "12450449" .
+
+res:exec_a6c8b0b21176_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-11T15:12:34+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:35+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_b, res:exec_a6c8b0b21176_environment ;
+    prov:used res:exec_a6c8b0b21176_okCupidProfilesCSV_file .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "okcupid_profiles.csv" ;
+    sc:contentSize "137307603 B" ;
+    sc:sha256 "2a4a29a9ec90c157bbdd2a0a4238c9cb4d2fb4af450c73e9ccb25de7fdfbbe9c" ;
+    sc:encodingFormat "text/csv" ;
+    cr:recordSet res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records .
+
+res:okCupidProfilesCSV
+    sc:distribution res:exec_a6c8b0b21176_okCupidProfilesCSV_file .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_age_1, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_status_2, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sex_3, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_orientation_4, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_body_type_5, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_diet_6, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drinks_7, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drugs_8, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_education_9, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_ethnicity_10, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_height_11, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_income_12, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_job_13, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_last_online_14, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_location_15, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_offspring_16, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_pets_17, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_religion_18, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sign_19, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_smokes_20, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_speaks_21, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay0_22, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay1_23, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay2_24, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay3_25, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay4_26, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay5_27, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay6_28, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay7_29, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay8_30, res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay9_31 .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_age_1
+    a cr:Field ;
+    sc:name "age" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_status_2
+    a cr:Field ;
+    sc:name "status" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sex_3
+    a cr:Field ;
+    sc:name "sex" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_orientation_4
+    a cr:Field ;
+    sc:name "orientation" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_body_type_5
+    a cr:Field ;
+    sc:name "body_type" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_diet_6
+    a cr:Field ;
+    sc:name "diet" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drinks_7
+    a cr:Field ;
+    sc:name "drinks" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_drugs_8
+    a cr:Field ;
+    sc:name "drugs" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_education_9
+    a cr:Field ;
+    sc:name "education" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_ethnicity_10
+    a cr:Field ;
+    sc:name "ethnicity" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_height_11
+    a cr:Field ;
+    sc:name "height" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_income_12
+    a cr:Field ;
+    sc:name "income" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_job_13
+    a cr:Field ;
+    sc:name "job" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_last_online_14
+    a cr:Field ;
+    sc:name "last_online" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_location_15
+    a cr:Field ;
+    sc:name "location" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_offspring_16
+    a cr:Field ;
+    sc:name "offspring" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_pets_17
+    a cr:Field ;
+    sc:name "pets" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_religion_18
+    a cr:Field ;
+    sc:name "religion" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_sign_19
+    a cr:Field ;
+    sc:name "sign" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_smokes_20
+    a cr:Field ;
+    sc:name "smokes" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_speaks_21
+    a cr:Field ;
+    sc:name "speaks" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay0_22
+    a cr:Field ;
+    sc:name "essay0" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay1_23
+    a cr:Field ;
+    sc:name "essay1" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay2_24
+    a cr:Field ;
+    sc:name "essay2" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay3_25
+    a cr:Field ;
+    sc:name "essay3" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay4_26
+    a cr:Field ;
+    sc:name "essay4" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay5_27
+    a cr:Field ;
+    sc:name "essay5" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay6_28
+    a cr:Field ;
+    sc:name "essay6" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay7_29
+    a cr:Field ;
+    sc:name "essay7" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay8_30
+    a cr:Field ;
+    sc:name "essay8" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_field_essay9_31
+    a cr:Field ;
+    sc:name "essay9" .
+
+res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_okCupidProfilesCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "59946"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_data_collection .
+
+res:exec_a6c8b0b21176_01_dataIngestion
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion"@en ;
+    pplan:correspondsToStep res:dataIngestion ;
+    prov:startedAtTime "2026-12-11T15:12:36+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:46+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "3.26066"^^xsd:decimal ;
+    prov:used res:exec_a6c8b0b21176_okCupidProfilesCSV_file ;
+    prov:wasAssociatedWith res:student_b, res:exec_a6c8b0b21176_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en ;
+    sc:license <https://opensource.org/license/mit> ;
+    sc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    sc:codeRepository <https://github.com/hochs02/BI-Analytics-Ass3> ;
+    rdfs:comment "Kaggle OkCupid Profiles (andrewmvd), 59,946 profiles with a total of 31 columns, downloaded on 08.12.2026. We decided to remove the 10 free-text essay columns (essay0-essay9), because they are not structured and would require a separate text-processing pipeline. In addition, essay1 ('What I'm doing with my life'), which is empty for 12.6% of users, often states the job directly, so a model using it would most likely just look up the stated job instead of actually learning to predict it from the other attributes."@en ;
+    rdfs:comment "2a: After dropping the essays, a total of 21 attributes remain: 3 numeric ones (age in years, height in inches, income in USD with -1 = 'rather not say'), last_online as a text timestamp and 17 categorical attributes. Several categorical attributes combine two pieces of information (education: level + status, diet: type + strictness, religion and sign: value + attitude towards it; offspring and pets: two statements each), ethnicity (217 combinations) and speaks (7,647) hold several values per user. job is the ''source'' for the target variable."@en ;
+    rdfs:comment "2c: Generic checks on all attributes were conducted: no duplicate rows were identified, missing values are frequent in optional fields (e.g. offspring 59.3%, diet 40.7%, religion 33.7%, pets 33.2%, drugs 23.5%, job 13.7%). The describe function shows -1 as minimum and also median of income, as 48,442 users (about 80%) chose 'rather not say'. The 3 x IQR check flags 2 ages (109, 110), 62 heights (1 to 95 inches) as well as all 11,504 reported incomes (IQR = 0 because of the -1 code). Follow-up: 521 users claim $1,000,000 while only 48 claim $500,000; the $1M claimers are most often artists, 'other' and students, so these entries are most likely not sincere and are therefore handled in data preparation. The value lists show compound categories and 1,683 'space camp' answers in education (most likely meant as a joke); 36,091 sign values contain the HTML code &rsquo; also 91 users live outside the California area, although the data description says within 25 miles of San Francisco. Data provenance: the profiles were scraped from public OkCupid pages in June 2012 and published by Kim & Escobedo-Land (2015) with OkCupid's permission; apart from removing usernames, no cleansing before publication is documented and all values are self-reported."@en ;
+    rdfs:comment "2b: Target classes range from 8.2% (service & trades) to 22.1% (STEM), which is a quite moderate imbalance. To measure the association of each attribute with job_sector, the bias-corrected Cramer's V was chosen: a chi-square test alone only shows whether a relationship exists, and with 43,200 users practically every attribute would be significant (this was tested in a prior run); plain Cramer's V is inflated for attributes with many categories such as speaks or ethnicity. Strongest associations: education (0.32), sex (0.27) and age (0.19), followed by income (0.14) and location (0.14); all other attributes are comparatively''weak'' (<= 0.11)."@en ;
+    rdfs:comment "2d: Fig. 1 shows that STEM is about 82.7% male, while health, education & public is roughly 56.0% female. Fig. 2 shows that students are comparatively younger than the other sectors with one student supposedly aged over 100 appears as an outlier. Fig. 3: blank-job users apparently tend to leave more profile fields empty (mean 4.3 vs. 2.3). Hypotheses: H1 education, age and sex are the strongest predictors; H2 the model will be less accurate for blank-job users because their profiles are sparser."@en ;
+    rdfs:comment "2e: Ethnicity, religion and sexual orientation are special categories given the GDPR Art. 9; sex is the protected attribute for the bias evaluation. Small groups: bisexual 4.6%, gay 9.3%; Islam 0.2% and Hinduism 0.8% of users; a total of 950 users mention middle eastern ethnicity. Sex is unevenly spread across sectors (STEM 82.7% male vs. 59.8% men overall). The smallest class (service & trades, 8.2%) still has 3,556 users, so over- or under-sampling does not seem necessary for now; because of the class imbalance, macro-averaged metrics will be reported."@en ;
+    rdfs:comment "2f: Blank-job users seem to differ at least slightly from labelled users: younger (31.0 vs. 32.4), more often female (45% vs. 38%) and more empty profile fields (4.3 vs. 2.3). Missing values might therefore not be totally random and the model will have the least information for exactly the users it should score. Further risks and bias: all values are self-reported and unverified (e.g. potential joke answers such as $1M income or 'space camp') and the data describe San Francisco users in 2012, a tech-heavy population that most likely does not represent today's users too well. Questions with regard to sensitive data we couldn't answer ourselves: Do drinks, smokes and drugs count as health data under the GDPR? Also other questions that came up during this stage: Why do users choose 'other' as job, is the job list incomplete?, How representative were OkCupid users of the San Francisco population in 2012?"@en ;
+    rdfs:comment "2g: Required preprocessing in later stage includes (probably not a complete list at this point): fix HTML codes and decode income -1, also treat implausible income, height and age values + build the target and user roles; remove ethnicity, religion and orientation from the features and recode the diet values kosher and halal; split compound attributes; keep missing values as an explicit category since missingness could still carry useful information."@en .
+
+res:exec_a6c8b0b21176_rawProfiles
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:rawProfiles ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion ;
+    prov:wasDerivedFrom res:exec_a6c8b0b21176_okCupidProfilesCSV_file ;
+    prov:generatedAtTime "2026-12-11T15:12:46+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a6c8b0b21176_rawProfiles_records ;
+    sc:sha256 "48d7f0acc150a64e3b59ffc1efb2ca61791429716fe549bbb311d31331e48100" .
+
+res:exec_a6c8b0b21176_rawProfiles_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_rawProfiles_field_age, res:exec_a6c8b0b21176_rawProfiles_field_status, res:exec_a6c8b0b21176_rawProfiles_field_sex, res:exec_a6c8b0b21176_rawProfiles_field_orientation, res:exec_a6c8b0b21176_rawProfiles_field_body_type, res:exec_a6c8b0b21176_rawProfiles_field_diet, res:exec_a6c8b0b21176_rawProfiles_field_drinks, res:exec_a6c8b0b21176_rawProfiles_field_drugs, res:exec_a6c8b0b21176_rawProfiles_field_education, res:exec_a6c8b0b21176_rawProfiles_field_ethnicity, res:exec_a6c8b0b21176_rawProfiles_field_height, res:exec_a6c8b0b21176_rawProfiles_field_income, res:exec_a6c8b0b21176_rawProfiles_field_job, res:exec_a6c8b0b21176_rawProfiles_field_last_online, res:exec_a6c8b0b21176_rawProfiles_field_location, res:exec_a6c8b0b21176_rawProfiles_field_offspring, res:exec_a6c8b0b21176_rawProfiles_field_pets, res:exec_a6c8b0b21176_rawProfiles_field_religion, res:exec_a6c8b0b21176_rawProfiles_field_sign, res:exec_a6c8b0b21176_rawProfiles_field_smokes, res:exec_a6c8b0b21176_rawProfiles_field_speaks .
+
+res:exec_a6c8b0b21176_rawProfiles_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "59946"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Integer .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "54"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "110"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "32.3402895939679"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "30.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.452779096971726"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_orientation
+    a cr:Field ;
+    sc:name "orientation" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_orientation_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_orientation ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_orientation_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_orientation ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5296"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24395"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2985"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "14080"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6628"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_ethnicity
+    a cr:Field ;
+    sc:name "ethnicity" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_ethnicity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_ethnicity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5680"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_ethnicity_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_ethnicity ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "217"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "60"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "95.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.29528051649066"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "68.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.994803134655125"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Integer .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1000000"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "20033.222533613585"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "97346.1921036873"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "21"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "30123"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "199"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35561"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "19921"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_religion
+    a cr:Field ;
+    sc:name "religion" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_religion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_religion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20226"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_religion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_religion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "45"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "11056"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5512"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_rawProfiles_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "50"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_rawProfiles_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_rawProfiles_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7647"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_01_dataIngestion .
+
+res:exec_a6c8b0b21176_02_dataCleaning
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Cleaning"@en ;
+    pplan:correspondsToStep res:dataCleaning ;
+    prov:startedAtTime "2026-12-11T15:12:46+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:47+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.38279"^^xsd:decimal ;
+    prov:used res:exec_a6c8b0b21176_rawProfiles ;
+    prov:wasAssociatedWith res:student_b, res:exec_a6c8b0b21176_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "3a: Cleaning, no rows removed: HTML codes (e.g. '&rsquo;', 36,091 values in sign) converted to normal characters in all text columns, negative incomes were set to NaN, instead of -1 'rather not say' (48,442 values), incomes of $1,000,000 or more set to missing as they seem quite implausible (521 values: only 48 users claim $500,000, and the $1M claimers are mostly artists, 'other' and students), a flag column was used however (income_1m_flag) that keeps the fact that this answer was chosen, values more than 3 x IQR outside the quartiles set to missing for height (height: outside 51-86 inches, 62 values were affected here); ages above 100 set to missing (which only applies to two values)."@en ;
+    rdfs:comment "3b: Steps that were considered but not applied: setting the 1,683 'space camp' education answers to missing, instead they are kept as their own category because users chose this option on purpose. Removing whole rows with implausible values was not applied, since this would also throw away the valid attributes of these users. The 3 x IQR height rule may also remove real heights of users with dwarfism, the standard rule is kept for now, but we are aware of this (we will either note this as a limitation or wait on the official feedback for the interim submission)."@en .
+
+res:exec_a6c8b0b21176_cleanProfiles
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:cleanProfiles ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning ;
+    prov:wasDerivedFrom res:exec_a6c8b0b21176_rawProfiles ;
+    prov:generatedAtTime "2026-12-11T15:12:47+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a6c8b0b21176_cleanProfiles_records ;
+    sc:sha256 "934019eb7ea27c802e70de4f99842ff8818b2cc5f2de9e2abb5637b8f9a9bed8" .
+
+res:exec_a6c8b0b21176_cleanProfiles_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_cleanProfiles_field_age, res:exec_a6c8b0b21176_cleanProfiles_field_status, res:exec_a6c8b0b21176_cleanProfiles_field_sex, res:exec_a6c8b0b21176_cleanProfiles_field_orientation, res:exec_a6c8b0b21176_cleanProfiles_field_body_type, res:exec_a6c8b0b21176_cleanProfiles_field_diet, res:exec_a6c8b0b21176_cleanProfiles_field_drinks, res:exec_a6c8b0b21176_cleanProfiles_field_drugs, res:exec_a6c8b0b21176_cleanProfiles_field_education, res:exec_a6c8b0b21176_cleanProfiles_field_ethnicity, res:exec_a6c8b0b21176_cleanProfiles_field_height, res:exec_a6c8b0b21176_cleanProfiles_field_income, res:exec_a6c8b0b21176_cleanProfiles_field_job, res:exec_a6c8b0b21176_cleanProfiles_field_last_online, res:exec_a6c8b0b21176_cleanProfiles_field_location, res:exec_a6c8b0b21176_cleanProfiles_field_offspring, res:exec_a6c8b0b21176_cleanProfiles_field_pets, res:exec_a6c8b0b21176_cleanProfiles_field_religion, res:exec_a6c8b0b21176_cleanProfiles_field_sign, res:exec_a6c8b0b21176_cleanProfiles_field_smokes, res:exec_a6c8b0b21176_cleanProfiles_field_speaks, res:exec_a6c8b0b21176_cleanProfiles_field_income_1m_flag .
+
+res:exec_a6c8b0b21176_cleanProfiles_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "59946"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "32.33771520085413"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "30.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.442423220746754"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_orientation
+    a cr:Field ;
+    sc:name "orientation" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_orientation_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_orientation ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_orientation_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_orientation ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5296"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24395"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2985"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "14080"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6628"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_ethnicity
+    a cr:Field ;
+    sc:name "ethnicity" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_ethnicity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_ethnicity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5680"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_ethnicity_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_ethnicity ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "217"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "65"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "86.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.29870910639436"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "68.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.8598570997589867"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "48963"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "20000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "500000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "61910.22489301648"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "50000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "51402.93960584773"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "21"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "30123"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "199"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35561"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "19921"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_religion
+    a cr:Field ;
+    sc:name "religion" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_religion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_religion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20226"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_religion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_religion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "45"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "11056"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5512"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "50"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7647"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_1m_flag
+    a cr:Field ;
+    sc:name "income_1m_flag" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_1m_flag_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_cleanProfiles_field_income_1m_flag_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_cleanProfiles_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_02_dataCleaning .
+
+res:exec_a6c8b0b21176_03_targetConstruction
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Target Construction"@en ;
+    pplan:correspondsToStep res:targetConstruction ;
+    prov:startedAtTime "2026-12-11T15:12:48+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:48+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.048021"^^xsd:decimal ;
+    prov:used res:exec_a6c8b0b21176_cleanProfiles ;
+    prov:wasAssociatedWith res:student_b, res:exec_a6c8b0b21176_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "3a: Target job_sector built from job with the six-sector mapping (SECTOR_MAP): 43,200 labelled users. The 8,198 users with a blank job form the scoring set and are scored with the final model as the main use case; BSC1 measures the reach on them. 8,548 users are excluded: 'other' and 'rather not say', because predicting a sector for them would contradict or override their actual answer, and 'unemployed' and 'retired', because they describe a situation and not a sector."@en ;
+    rdfs:comment "3b: Limitations: the target can only be learned from users who stated a job, but blank-job users differ (typically younger, more often female, more empty fields), so test results on labelled users will likely overestimate performance on the scoring set; some blank-job users are probably unemployed or retired and will still receive a sector. The IQR height limits were computed on all users before the train/test split; with 59,946 values the influence of later test users on the quartiles is negligible."@en .
+
+res:exec_a6c8b0b21176_labelledSet
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:labelledSet ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction ;
+    prov:wasDerivedFrom res:exec_a6c8b0b21176_cleanProfiles ;
+    prov:generatedAtTime "2026-12-11T15:12:48+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a6c8b0b21176_labelledSet_records ;
+    sc:sha256 "d175d286f48113abb34072253630c57004ed6e7cdfb351cea53803b6473304ad" .
+
+res:exec_a6c8b0b21176_labelledSet_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_labelledSet_field_age, res:exec_a6c8b0b21176_labelledSet_field_status, res:exec_a6c8b0b21176_labelledSet_field_sex, res:exec_a6c8b0b21176_labelledSet_field_orientation, res:exec_a6c8b0b21176_labelledSet_field_body_type, res:exec_a6c8b0b21176_labelledSet_field_diet, res:exec_a6c8b0b21176_labelledSet_field_drinks, res:exec_a6c8b0b21176_labelledSet_field_drugs, res:exec_a6c8b0b21176_labelledSet_field_education, res:exec_a6c8b0b21176_labelledSet_field_ethnicity, res:exec_a6c8b0b21176_labelledSet_field_height, res:exec_a6c8b0b21176_labelledSet_field_income, res:exec_a6c8b0b21176_labelledSet_field_job, res:exec_a6c8b0b21176_labelledSet_field_last_online, res:exec_a6c8b0b21176_labelledSet_field_location, res:exec_a6c8b0b21176_labelledSet_field_offspring, res:exec_a6c8b0b21176_labelledSet_field_pets, res:exec_a6c8b0b21176_labelledSet_field_religion, res:exec_a6c8b0b21176_labelledSet_field_sign, res:exec_a6c8b0b21176_labelledSet_field_smokes, res:exec_a6c8b0b21176_labelledSet_field_speaks, res:exec_a6c8b0b21176_labelledSet_field_income_1m_flag, res:exec_a6c8b0b21176_labelledSet_field_job_sector .
+
+res:exec_a6c8b0b21176_labelledSet_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "43200"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "32.41218546725619"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "30.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.27568094495955"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_orientation
+    a cr:Field ;
+    sc:name "orientation" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_orientation_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_orientation ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_orientation_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_orientation ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3329"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "16499"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1345"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "9926"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2761"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_ethnicity
+    a cr:Field ;
+    sc:name "ethnicity" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_ethnicity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_ethnicity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3367"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_ethnicity_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_ethnicity ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "192"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "86.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.42007228245761"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.8321272309764796"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "34219"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "20000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "500000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "64951.56441376239"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "50000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "51944.70240626779"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "17"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "23105"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "168"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24787"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "12862"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_religion
+    a cr:Field ;
+    sc:name "religion" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_religion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_religion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "12931"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_religion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_religion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "45"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6825"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3077"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6359"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_1m_flag
+    a cr:Field ;
+    sc:name "income_1m_flag" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_1m_flag_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_income_1m_flag_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_job_sector
+    a cr:Field ;
+    sc:name "job_sector" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledSet_field_job_sector_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_job_sector ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_labelledSet_field_job_sector_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledSet_field_job_sector ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:scoringSet ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction ;
+    prov:wasDerivedFrom res:exec_a6c8b0b21176_cleanProfiles ;
+    prov:generatedAtTime "2026-12-11T15:12:48+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a6c8b0b21176_scoringSet_records ;
+    sc:sha256 "fe62f0423cf7d698d1d124c05ad8113a0187d98add87efc0a205cb6a27027a6b" .
+
+res:exec_a6c8b0b21176_scoringSet_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_scoringSet_field_age, res:exec_a6c8b0b21176_scoringSet_field_status, res:exec_a6c8b0b21176_scoringSet_field_sex, res:exec_a6c8b0b21176_scoringSet_field_orientation, res:exec_a6c8b0b21176_scoringSet_field_body_type, res:exec_a6c8b0b21176_scoringSet_field_diet, res:exec_a6c8b0b21176_scoringSet_field_drinks, res:exec_a6c8b0b21176_scoringSet_field_drugs, res:exec_a6c8b0b21176_scoringSet_field_education, res:exec_a6c8b0b21176_scoringSet_field_ethnicity, res:exec_a6c8b0b21176_scoringSet_field_height, res:exec_a6c8b0b21176_scoringSet_field_income, res:exec_a6c8b0b21176_scoringSet_field_job, res:exec_a6c8b0b21176_scoringSet_field_last_online, res:exec_a6c8b0b21176_scoringSet_field_location, res:exec_a6c8b0b21176_scoringSet_field_offspring, res:exec_a6c8b0b21176_scoringSet_field_pets, res:exec_a6c8b0b21176_scoringSet_field_religion, res:exec_a6c8b0b21176_scoringSet_field_sign, res:exec_a6c8b0b21176_scoringSet_field_smokes, res:exec_a6c8b0b21176_scoringSet_field_speaks, res:exec_a6c8b0b21176_scoringSet_field_income_1m_flag .
+
+res:exec_a6c8b0b21176_scoringSet_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "30.974868854458947"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "29.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.864186082094696"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_orientation
+    a cr:Field ;
+    sc:name "orientation" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_orientation_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_orientation ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_orientation_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_orientation ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1339"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4703"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1405"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2321"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3055"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "31"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_ethnicity
+    a cr:Field ;
+    sc:name "ethnicity" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_ethnicity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_ethnicity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1618"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_ethnicity_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_ethnicity ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "106"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "29"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "55.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "84.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.05843520782396"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "68.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.9043470209110254"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "7897"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "20000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "500000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "74451.82724252492"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "60000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "72535.84289841395"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6690"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "93"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6200"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4739"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_religion
+    a cr:Field ;
+    sc:name "religion" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_religion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_religion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4892"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_religion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_religion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "44"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3237"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1892"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringSet_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "16"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1146"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_1m_flag
+    a cr:Field ;
+    sc:name "income_1m_flag" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_1m_flag_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_scoringSet_field_income_1m_flag_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringSet_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_03_targetConstruction .
+
+res:exec_a6c8b0b21176_04_featureEngineering
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Feature Engineering"@en ;
+    pplan:correspondsToStep res:featureEngineering ;
+    prov:startedAtTime "2026-12-11T15:12:49+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:49+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.110344"^^xsd:decimal ;
+    prov:used res:exec_a6c8b0b21176_labelledSet, res:exec_a6c8b0b21176_scoringSet ;
+    prov:wasAssociatedWith res:student_b, res:exec_a6c8b0b21176_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "3a/3c: Derived attributes (row by row, nothing learned from the data), each motivated by the data understanding: education split into status (graduated / working on / dropped out) and level, because education seems to be the strongest predictor as was identified earlier but mixes both pieces of information in 32 values. income_reported is another derived attribute, because income is missing for 81% after cleaning and reporting differs strongly between labelled and blank-job users; n_empty_fields, since blank-job users leave far more fields empty (see 2f). Potential attributes that were identified but not implemented: splitting diet, religion and sign into value and attitude (only weakly associated with the sector, <= 0.12, so little expected gain); ethnicity flags (special category, removed with religion and orientation, risk R3); number of languages from speaks (weak association, 0.07); days since last online (no indication that this activity could actively relate to the job, at most due to high workload and stress like in Banking for instance)."@en ;
+    rdfs:comment "3d: Possible external data sources: US Census American Community Survey occupation shares for San Francisco (to compare our sector distribution with the real workforce, data from the base year would be needed though), BLS occupational wage statistics (to check income plausibility per job), and census data per city (median income and education level as context features)."@en ;
+    rdfs:comment "3c: n_empty_fields is computed after cleaning, so missing incomes now count as empty; this is why it is higher here (3.1 labelled vs. 5.3 blank-job users) than in 2f (2.3 vs. 4.3), where income -1 still counted as a filled value."@en ;
+    rdfs:comment "R3: ethnicity, religion and orientation are not in the feature sets; the diet values kosher and halal of 150 users are recoded to the matching other value."@en .
+
+res:exec_a6c8b0b21176_labelledFeatures
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:labelledFeatures ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering ;
+    prov:wasDerivedFrom res:exec_a6c8b0b21176_labelledSet, res:exec_a6c8b0b21176_scoringSet ;
+    prov:generatedAtTime "2026-12-11T15:12:49+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a6c8b0b21176_labelledFeatures_records ;
+    sc:sha256 "a2874d3e8ce676099f57b15b2fe0a849b2538debc19c23670eae969fe763bcfb" .
+
+res:exec_a6c8b0b21176_labelledFeatures_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_labelledFeatures_field_age, res:exec_a6c8b0b21176_labelledFeatures_field_status, res:exec_a6c8b0b21176_labelledFeatures_field_sex, res:exec_a6c8b0b21176_labelledFeatures_field_body_type, res:exec_a6c8b0b21176_labelledFeatures_field_diet, res:exec_a6c8b0b21176_labelledFeatures_field_drinks, res:exec_a6c8b0b21176_labelledFeatures_field_drugs, res:exec_a6c8b0b21176_labelledFeatures_field_education, res:exec_a6c8b0b21176_labelledFeatures_field_height, res:exec_a6c8b0b21176_labelledFeatures_field_income, res:exec_a6c8b0b21176_labelledFeatures_field_job, res:exec_a6c8b0b21176_labelledFeatures_field_last_online, res:exec_a6c8b0b21176_labelledFeatures_field_location, res:exec_a6c8b0b21176_labelledFeatures_field_offspring, res:exec_a6c8b0b21176_labelledFeatures_field_pets, res:exec_a6c8b0b21176_labelledFeatures_field_sign, res:exec_a6c8b0b21176_labelledFeatures_field_smokes, res:exec_a6c8b0b21176_labelledFeatures_field_speaks, res:exec_a6c8b0b21176_labelledFeatures_field_income_1m_flag, res:exec_a6c8b0b21176_labelledFeatures_field_job_sector, res:exec_a6c8b0b21176_labelledFeatures_field_education_status, res:exec_a6c8b0b21176_labelledFeatures_field_education_level, res:exec_a6c8b0b21176_labelledFeatures_field_income_reported, res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields .
+
+res:exec_a6c8b0b21176_labelledFeatures_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "43200"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "32.41218546725619"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "30.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.27568094495955"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3329"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "16499"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1345"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "9926"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2761"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "36"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "86.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.42007228245761"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.8321272309764796"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "34219"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "20000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "500000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "64951.56441376239"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "50000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "51944.70240626779"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "17"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "23105"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "168"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24787"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "12862"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6825"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3077"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6359"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_1m_flag
+    a cr:Field ;
+    sc:name "income_1m_flag" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_1m_flag_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_1m_flag_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_job_sector
+    a cr:Field ;
+    sc:name "job_sector" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_job_sector_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_job_sector ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_job_sector_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_job_sector ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_status
+    a cr:Field ;
+    sc:name "education_status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_education_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3667"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_education_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_level
+    a cr:Field ;
+    sc:name "education_level" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_level_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_education_level ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2761"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_education_level_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_education_level ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_reported
+    a cr:Field ;
+    sc:name "income_reported" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_reported_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income_reported ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_income_reported_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_income_reported ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields
+    a cr:Field ;
+    sc:name "n_empty_fields" ;
+    cr:dataType sc:Integer .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "3.055486111111111"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_labelledFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1.7523071456468955"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:scoringFeatures ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering ;
+    prov:wasDerivedFrom res:exec_a6c8b0b21176_labelledSet, res:exec_a6c8b0b21176_scoringSet ;
+    prov:generatedAtTime "2026-12-11T15:12:49+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a6c8b0b21176_scoringFeatures_records ;
+    sc:sha256 "7ca612bb7c90c61d04f82122d816f816ef2026632da3f131bfe521e02f36725c" .
+
+res:exec_a6c8b0b21176_scoringFeatures_records
+    a cr:RecordSet ;
+    cr:field res:exec_a6c8b0b21176_scoringFeatures_field_age, res:exec_a6c8b0b21176_scoringFeatures_field_status, res:exec_a6c8b0b21176_scoringFeatures_field_sex, res:exec_a6c8b0b21176_scoringFeatures_field_body_type, res:exec_a6c8b0b21176_scoringFeatures_field_diet, res:exec_a6c8b0b21176_scoringFeatures_field_drinks, res:exec_a6c8b0b21176_scoringFeatures_field_drugs, res:exec_a6c8b0b21176_scoringFeatures_field_education, res:exec_a6c8b0b21176_scoringFeatures_field_height, res:exec_a6c8b0b21176_scoringFeatures_field_income, res:exec_a6c8b0b21176_scoringFeatures_field_job, res:exec_a6c8b0b21176_scoringFeatures_field_last_online, res:exec_a6c8b0b21176_scoringFeatures_field_location, res:exec_a6c8b0b21176_scoringFeatures_field_offspring, res:exec_a6c8b0b21176_scoringFeatures_field_pets, res:exec_a6c8b0b21176_scoringFeatures_field_sign, res:exec_a6c8b0b21176_scoringFeatures_field_smokes, res:exec_a6c8b0b21176_scoringFeatures_field_speaks, res:exec_a6c8b0b21176_scoringFeatures_field_income_1m_flag, res:exec_a6c8b0b21176_scoringFeatures_field_education_status, res:exec_a6c8b0b21176_scoringFeatures_field_education_level, res:exec_a6c8b0b21176_scoringFeatures_field_income_reported, res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields .
+
+res:exec_a6c8b0b21176_scoringFeatures_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "69.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "30.974868854458947"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "29.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.864186082094696"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1339"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4703"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1405"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2321"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3055"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "31"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "29"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "55.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "84.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.05843520782396"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "68.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.9043470209110254"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Float .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "7897"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "20000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "500000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "74451.82724252492"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "60000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "72535.84289841395"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6690"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "93"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6200"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4739"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3237"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1892"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "16"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1146"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_1m_flag
+    a cr:Field ;
+    sc:name "income_1m_flag" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_1m_flag_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_1m_flag_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income_1m_flag ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_status
+    a cr:Field ;
+    sc:name "education_status" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_education_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3297"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_education_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_level
+    a cr:Field ;
+    sc:name "education_level" ;
+    cr:dataType sc:Text .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_level_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_education_level ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3055"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_education_level_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_education_level ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_reported
+    a cr:Field ;
+    sc:name "income_reported" ;
+    cr:dataType sc:Boolean .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_reported_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income_reported ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_income_reported_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_income_reported ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields
+    a cr:Field ;
+    sc:name "n_empty_fields" ;
+    cr:dataType sc:Integer .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "14"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "5.285801414979264"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "5.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a6c8b0b21176_scoringFeatures_field_n_empty_fields ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "2.2963169477016914"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a6c8b0b21176_04_featureEngineering .
+
+res:exec_a6c8b0b21176_05_dataSplitting
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Splitting"@en ;
+    pplan:correspondsToStep res:dataSplitting ;
+    prov:startedAtTime "2026-12-11T15:12:50+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:50+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.000053"^^xsd:decimal ;
+    prov:used res:exec_a6c8b0b21176_labelledFeatures ;
+    prov:wasAssociatedWith res:exec_a6c8b0b21176_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en .
+
+res:exec_a6c8b0b21176_compile_results
+    a prov:Activity ;
+    rdfs:label "Compile results"@en ;
+    prov:startedAtTime "2026-12-11T15:12:50+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T15:12:50+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.000275"^^xsd:decimal ;
+    prov:used res:exec_a6c8b0b21176_rawProfiles, res:exec_a6c8b0b21176_cleanProfiles, res:exec_a6c8b0b21176_labelledSet, res:exec_a6c8b0b21176_scoringSet, res:exec_a6c8b0b21176_labelledFeatures, res:exec_a6c8b0b21176_scoringFeatures ;
+    prov:wasAssociatedWith res:exec_a6c8b0b21176_environment ;
+    rdfs:comment "phase: -; status: ok"@en .
+
