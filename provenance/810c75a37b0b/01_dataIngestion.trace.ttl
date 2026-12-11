@@ -1,0 +1,560 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr090/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_810c75a37b0b_01_dataIngestion
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion"@en ;
+    pplan:correspondsToStep res:dataIngestion ;
+    prov:startedAtTime "2026-12-11T16:25:46+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T16:25:55+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "3.173317"^^xsd:decimal ;
+    prov:used res:exec_810c75a37b0b_okCupidProfilesCSV_file ;
+    prov:wasAssociatedWith res:student_b, res:exec_810c75a37b0b_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en ;
+    sc:license <https://opensource.org/license/mit> ;
+    sc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    sc:codeRepository <https://github.com/hochs02/BI-Analytics-Ass3> ;
+    rdfs:comment "Kaggle OkCupid Profiles (andrewmvd), 59,946 profiles with a total of 31 columns, downloaded on 08.12.2026. We decided to remove the 10 free-text essay columns (essay0-essay9), because they are not structured and would require a separate text-processing pipeline. In addition, essay1 ('What I'm doing with my life'), which is empty for 12.6% of users, often states the job directly, so a model using it would most likely just look up the stated job instead of actually learning to predict it from the other attributes."@en ;
+    rdfs:comment "2a: After dropping the essays, a total of 21 attributes remain: 3 numeric ones (age in years, height in inches, income in USD with -1 = 'rather not say'), last_online as a text timestamp and 17 categorical attributes. Several categorical attributes combine two pieces of information (education: level + status, diet: type + strictness, religion and sign: value + attitude towards it; offspring and pets: two statements each), ethnicity (217 combinations) and speaks (7,647) hold several values per user. job is the ''source'' for the target variable."@en ;
+    rdfs:comment "2c: Generic checks on all attributes were conducted: no duplicate rows were identified, missing values are frequent in optional fields (e.g. offspring 59.3%, diet 40.7%, religion 33.7%, pets 33.2%, drugs 23.5%, job 13.7%). The describe function shows -1 as minimum and also median of income, as 48,442 users (about 80%) chose 'rather not say'. The 3 x IQR check flags 2 ages (109, 110), 62 heights (1 to 95 inches) as well as all 11,504 reported incomes (IQR = 0 because of the -1 code). Follow-up: 521 users claim $1,000,000 while only 48 claim $500,000; the $1M claimers are most often artists, 'other' and students, so these entries are most likely not sincere and are therefore handled in data preparation. The value lists show compound categories and 1,683 'space camp' answers in education (most likely meant as a joke); 36,091 sign values contain the HTML code &rsquo; also 91 users live outside the California area, although the data description says within 25 miles of San Francisco. Data provenance: the profiles were scraped from public OkCupid pages in June 2012 and published by Kim & Escobedo-Land (2015) with OkCupid's permission; apart from removing usernames, no cleansing before publication is documented and all values are self-reported."@en ;
+    rdfs:comment "2b: Target classes range from 8.2% (service & trades) to 22.1% (STEM), which is a quite moderate imbalance. To measure the association of each attribute with job_sector, the bias-corrected Cramer's V was chosen: a chi-square test alone only shows whether a relationship exists, and with 43,200 users practically every attribute would be significant (this was tested in a prior run); plain Cramer's V is inflated for attributes with many categories such as speaks or ethnicity. Strongest associations: education (0.32), sex (0.27) and age (0.19), followed by income (0.14) and location (0.14); all other attributes are comparatively''weak'' (<= 0.11)."@en ;
+    rdfs:comment "2d: Fig. 1 shows that STEM is about 82.7% male, while health, education & public is roughly 56.0% female. Fig. 2 shows that students are comparatively younger than the other sectors with one student supposedly aged over 100 appears as an outlier. Fig. 3: blank-job users apparently tend to leave more profile fields empty (mean 4.3 vs. 2.3). Hypotheses: H1 education, age and sex are the strongest predictors; H2 the model will be less accurate for blank-job users because their profiles are sparser."@en ;
+    rdfs:comment "2e: Ethnicity, religion and sexual orientation are special categories given the GDPR Art. 9; sex is the protected attribute for the bias evaluation. Small groups: bisexual 4.6%, gay 9.3%; Islam 0.2% and Hinduism 0.8% of users; a total of 950 users mention middle eastern ethnicity. Sex is unevenly spread across sectors (STEM 82.7% male vs. 59.8% men overall). The smallest class (service & trades, 8.2%) still has 3,556 users, so over- or under-sampling does not seem necessary for now; because of the class imbalance, macro-averaged metrics will be reported."@en ;
+    rdfs:comment "2f: Blank-job users seem to differ at least slightly from labelled users: younger (31.0 vs. 32.4), more often female (45% vs. 38%) and more empty profile fields (4.3 vs. 2.3). Missing values might therefore not be totally random and the model will have the least information for exactly the users it should score. Further risks and bias: all values are self-reported and unverified (e.g. potential joke answers such as $1M income or 'space camp') and the data describe San Francisco users in 2012, a tech-heavy population that most likely does not represent today's users too well. Questions with regard to sensitive data we couldn't answer ourselves: Do drinks, smokes and drugs count as health data under the GDPR? Also other questions that came up during this stage: Why do users choose 'other' as job, is the job list incomplete?, How representative were OkCupid users of the San Francisco population in 2012?"@en ;
+    rdfs:comment "2g: Required preprocessing in later stage includes (probably not a complete list at this point): fix HTML codes and decode income -1, also treat implausible income, height and age values + build the target and user roles; remove ethnicity, religion and orientation from the features and recode the diet values kosher and halal; split compound attributes; keep missing values as an explicit category since missingness could still carry useful information."@en .
+
+res:exec_810c75a37b0b_rawProfiles
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:rawProfiles ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion ;
+    prov:wasDerivedFrom res:exec_810c75a37b0b_okCupidProfilesCSV_file ;
+    prov:generatedAtTime "2026-12-11T16:25:55+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_810c75a37b0b_rawProfiles_records ;
+    sc:sha256 "48d7f0acc150a64e3b59ffc1efb2ca61791429716fe549bbb311d31331e48100" .
+
+res:exec_810c75a37b0b_rawProfiles_records
+    a cr:RecordSet ;
+    cr:field res:exec_810c75a37b0b_rawProfiles_field_age, res:exec_810c75a37b0b_rawProfiles_field_status, res:exec_810c75a37b0b_rawProfiles_field_sex, res:exec_810c75a37b0b_rawProfiles_field_orientation, res:exec_810c75a37b0b_rawProfiles_field_body_type, res:exec_810c75a37b0b_rawProfiles_field_diet, res:exec_810c75a37b0b_rawProfiles_field_drinks, res:exec_810c75a37b0b_rawProfiles_field_drugs, res:exec_810c75a37b0b_rawProfiles_field_education, res:exec_810c75a37b0b_rawProfiles_field_ethnicity, res:exec_810c75a37b0b_rawProfiles_field_height, res:exec_810c75a37b0b_rawProfiles_field_income, res:exec_810c75a37b0b_rawProfiles_field_job, res:exec_810c75a37b0b_rawProfiles_field_last_online, res:exec_810c75a37b0b_rawProfiles_field_location, res:exec_810c75a37b0b_rawProfiles_field_offspring, res:exec_810c75a37b0b_rawProfiles_field_pets, res:exec_810c75a37b0b_rawProfiles_field_religion, res:exec_810c75a37b0b_rawProfiles_field_sign, res:exec_810c75a37b0b_rawProfiles_field_smokes, res:exec_810c75a37b0b_rawProfiles_field_speaks .
+
+res:exec_810c75a37b0b_rawProfiles_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "59946"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Integer .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "54"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "110"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "32.3402895939679"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "30.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_age_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_age ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.452779096971726"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_status
+    a cr:Field ;
+    sc:name "status" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_status_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_status ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_status_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_status ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_sex
+    a cr:Field ;
+    sc:name "sex" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_sex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_sex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_sex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_sex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_orientation
+    a cr:Field ;
+    sc:name "orientation" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_orientation_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_orientation ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_orientation_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_orientation ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_body_type
+    a cr:Field ;
+    sc:name "body_type" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_body_type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_body_type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5296"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_body_type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_body_type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_diet
+    a cr:Field ;
+    sc:name "diet" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_diet_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_diet ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24395"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_diet_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_diet ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_drinks
+    a cr:Field ;
+    sc:name "drinks" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_drinks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_drinks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2985"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_drinks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_drinks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_drugs
+    a cr:Field ;
+    sc:name "drugs" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_drugs_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_drugs ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "14080"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_drugs_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_drugs ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6628"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_ethnicity
+    a cr:Field ;
+    sc:name "ethnicity" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_ethnicity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_ethnicity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5680"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_ethnicity_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_ethnicity ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "217"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height
+    a cr:Field ;
+    sc:name "height" ;
+    cr:dataType sc:Float .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "60"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "95.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "68.29528051649066"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "68.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_height_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_height ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.994803134655125"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income
+    a cr:Field ;
+    sc:name "income" ;
+    cr:dataType sc:Integer .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1000000"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "20033.222533613585"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_income_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_income ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "97346.1921036873"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_job
+    a cr:Field ;
+    sc:name "job" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_job_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_job ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8198"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_job_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_job ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "21"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_last_online
+    a cr:Field ;
+    sc:name "last_online" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_last_online_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_last_online ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_last_online_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_last_online ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "30123"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_location
+    a cr:Field ;
+    sc:name "location" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_location_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_location ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_location_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_location ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "199"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_offspring
+    a cr:Field ;
+    sc:name "offspring" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_offspring_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_offspring ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35561"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_offspring_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_offspring ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_pets
+    a cr:Field ;
+    sc:name "pets" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_pets_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_pets ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "19921"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_pets_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_pets ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_religion
+    a cr:Field ;
+    sc:name "religion" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_religion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_religion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20226"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_religion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_religion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "45"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_sign
+    a cr:Field ;
+    sc:name "sign" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_sign_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_sign ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "11056"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_sign_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_sign ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_smokes
+    a cr:Field ;
+    sc:name "smokes" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_smokes_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_smokes ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5512"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_smokes_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_smokes ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_speaks
+    a cr:Field ;
+    sc:name "speaks" ;
+    cr:dataType sc:Text .
+
+res:exec_810c75a37b0b_rawProfiles_field_speaks_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_speaks ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "50"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
+res:exec_810c75a37b0b_rawProfiles_field_speaks_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_810c75a37b0b_rawProfiles_field_speaks ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7647"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_810c75a37b0b_01_dataIngestion .
+
